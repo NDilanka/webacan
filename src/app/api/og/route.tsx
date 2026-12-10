@@ -20,15 +20,19 @@ type FontSet = Array<{ name: string; data: ArrayBuffer; weight: 400 | 600; style
 
 let fontLoad: Promise<FontSet> | null = null;
 
-/** Brand fonts for Satori. Falls back to Satori's default face when a font file cannot load. */
+/**
+ * Brand fonts for Satori. Satori cannot parse variable TTFs: it fails while streaming and the response
+ * body is empty, so these are static instances. Falls back to Satori's default face when a font cannot load.
+ */
 function loadFonts(): Promise<FontSet> {
   fontLoad ??= Promise.all([
-    fetch(new URL('../../../assets/fonts/RethinkSans-Variable.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
-    fetch(new URL('../../../assets/fonts/Doto-Variable.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+    fetch(new URL('../../../assets/fonts/RethinkSans-400.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+    fetch(new URL('../../../assets/fonts/RethinkSans-600.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+    fetch(new URL('../../../assets/fonts/Doto-400.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
   ])
-    .then(([rethink, doto]) => [
-      { name: SANS, data: rethink, weight: 400 as const, style: 'normal' as const },
-      { name: SANS, data: rethink, weight: 600 as const, style: 'normal' as const },
+    .then(([rethink400, rethink600, doto]) => [
+      { name: SANS, data: rethink400, weight: 400 as const, style: 'normal' as const },
+      { name: SANS, data: rethink600, weight: 600 as const, style: 'normal' as const },
       { name: DIGITS, data: doto, weight: 400 as const, style: 'normal' as const },
     ])
     .catch(() => {
@@ -90,14 +94,14 @@ function FactoryUnfurl({ facts }: { facts: OgFacts }) {
         <div style={{ display: 'flex', fontSize: domainSize, fontWeight: 600, lineHeight: 1 }}>{facts.domain}</div>
         <div style={{ display: 'flex', width: 220, height: 12, background: facts.accent, marginTop: 22 }} />
       </div>
-      <div style={{ display: 'flex', gap: 80, alignItems: 'flex-end' }}>
+      <div style={{ display: 'flex', gap: 48, alignItems: 'flex-end' }}>
         {facts.home ? (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', fontSize: 20, color: MUTED, marginBottom: 6 }}>HOME PAGE, HTML TO MARKDOWN</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
-              <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 84 }}>{fmtInt(facts.home.htmlChars)}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 64 }}>{fmtInt(facts.home.htmlChars)}</div>
               <Arrow />
-              <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 84, color: facts.accent }}>
+              <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 64, color: facts.accent }}>
                 {fmtInt(facts.home.markdownChars)}
               </div>
             </div>
@@ -106,8 +110,9 @@ function FactoryUnfurl({ facts }: { facts: OgFacts }) {
         ) : null}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 20, color: MUTED, marginBottom: 6 }}>MEDIAN PAGE</div>
-          <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 84 }}>{facts.median}</div>
-          <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>{`of HTML size, ${facts.pagesOk} pages read`}</div>
+          <div style={{ display: 'flex', fontFamily: DIGITS, fontSize: 64 }}>{facts.median}</div>
+          <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>of HTML size</div>
+          <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>{`${facts.pagesOk} pages read`}</div>
         </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -141,11 +146,23 @@ function GenericUnfurl() {
   );
 }
 
+async function renderPng(element: React.ReactElement, fonts: FontSet): Promise<ArrayBuffer> {
+  return new ImageResponse(element, { width: OG_WIDTH, height: OG_HEIGHT, fonts }).arrayBuffer();
+}
+
+function pngResponse(body: ArrayBuffer, cacheControl: string): Response {
+  return new Response(body, { headers: { 'Content-Type': 'image/png', 'Cache-Control': cacheControl } });
+}
+
 export async function GET(request: NextRequest) {
   const model = await findOgModel(request.nextUrl.searchParams.get('domain') ?? '', presetFile as PresetFile, getStore());
   const fonts = await loadFonts();
-  const image = model ? <FactoryUnfurl facts={ogFacts(model)} /> : <GenericUnfurl />;
-  const response = new ImageResponse(image, { width: OG_WIDTH, height: OG_HEIGHT, fonts });
-  response.headers.set('Cache-Control', model ? MODEL_CACHE : GENERIC_CACHE);
-  return response;
+  if (model) {
+    try {
+      return pngResponse(await renderPng(<FactoryUnfurl facts={ogFacts(model)} />, fonts), MODEL_CACHE);
+    } catch (error) {
+      console.error('og: factory card failed to render, serving the generic card', error);
+    }
+  }
+  return pngResponse(await renderPng(<GenericUnfurl />, fonts), GENERIC_CACHE);
 }
