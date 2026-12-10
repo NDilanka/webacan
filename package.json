@@ -2,12 +2,13 @@
   "name": "webacan",
   "version": "0.1.0",
   "private": true,
-  "description": "WebAcan: a playable Factorio-style map of any live website, built from real Context.dev API responses.",
+  "description": "WebAcan: a live agent factory map of any website, built from real Context.dev API responses.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "build:presets": "tsx scripts/build-presets.ts"
+    "build:presets": "tsx scripts/build-presets.ts",
+    "test": "tsx --test tests/backend.test.ts tests/scene-router.test.ts tests/og-card.test.ts"
   },
   "engines": {
     "node": ">=18.18.0"

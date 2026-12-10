@@ -1,4 +1,6 @@
-import type { Scene, SceneNode } from './scene';
+// Canvas drawing for the factory map. It uses only the 2D context API and no DOM, so the same code
+// runs on a page canvas or an OffscreenCanvas, including the Phase 3 card.
+import { clamp, LATTICE, STAGES, TILE, type PlainSignal, type Scene, type SceneEdge, type SceneNode } from './scene';
 
 export interface View {
   panX: number;
@@ -6,352 +8,691 @@ export interface View {
   zoom: number;
 }
 
+/** Camera elevation in degrees, as on the prototype: 88 is near top-down, 50 shows the most height. */
+export type Camera = '50' | '76' | '88';
+export type Finish = 'paper' | 'dark';
+export type DrawContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
 export interface DrawOptions {
-  time: number;
-  speed: number;
-  running: boolean;
+  width: number;
+  height: number;
+  view: View;
+  camera: Camera;
+  finish: Finish;
   accent: string | null;
   selectedId: string | null;
+  /** Hides stage titles and machine labels, for example at small sizes. */
+  labels: boolean;
+  running: boolean;
+  /** Simulated seconds. Only advances while running. */
+  time: number;
+  speed: number;
 }
 
-const TILE = 36;
-const BOX_R = 20;
-const UNIT = 16;
-const INK = '#000000';
-const PAPER = '#FFFFFF';
+export type FrameOptions = Pick<DrawOptions, 'width' | 'height' | 'view' | 'camera'>;
+
+export const DEFAULT_VIEW: View = { panX: 0, panY: 0, zoom: 1 };
+export const CAMERAS: readonly Camera[] = ['50', '76', '88'];
+export const FINISHES: readonly Finish[] = ['paper', 'dark'];
+
 const BLUE = '#2563EB';
-const GRID_RANGE = 13;
-const HEIGHT: Record<SceneNode['kind'], number> = {
-  gate: 2.3,
-  mine: 1.35,
-  smelter: 1.85,
-  refinery: 1.5,
-  assembler: 2.0,
+const PASS = '#16A34A';
+const STOP = '#DC2626';
+const IDLE = '#9CA3AF';
+const K = TILE * Math.SQRT2;
+const UNIT = 16;
+const FIT_PAD = 56;
+const MIN_FIT = 0.2;
+const MAX_FIT = 2.2;
+const FRAME_BOX = { minCol: -10, maxCol: 11.5, minRow: -8, maxRow: 8, maxZ: 3 };
+
+interface Palette {
+  background: string;
+  ink: string;
+  grid: string;
+  belt: string;
+  run: string;
+  shadow: string;
+  stage: string;
+  body: string;
+  pill: string;
+  pillInk: string;
+  pillLine: string;
+  selected: string;
+  selectedInk: string;
+  offTop: string;
+  offLeft: string;
+  offRight: string;
+}
+
+const PALETTES: Record<Finish, Palette> = {
+  paper: {
+    background: '#FFFFFF',
+    ink: '#000000',
+    grid: 'rgba(0, 0, 0, 0.065)',
+    belt: 'rgba(0, 0, 0, 0.14)',
+    run: BLUE,
+    shadow: 'rgba(0, 0, 0, 0.08)',
+    stage: '#4B5563',
+    body: '#FFFFFF',
+    pill: '#FFFFFF',
+    pillInk: '#000000',
+    pillLine: '#000000',
+    selected: BLUE,
+    selectedInk: '#FFFFFF',
+    offTop: '#F3F4F6',
+    offLeft: '#E5E7EB',
+    offRight: '#FFFFFF',
+  },
+  dark: {
+    background: '#0E1014',
+    ink: '#E5E7EB',
+    grid: 'rgba(255, 255, 255, 0.06)',
+    belt: 'rgba(255, 255, 255, 0.16)',
+    run: '#60A5FA',
+    shadow: 'rgba(0, 0, 0, 0.5)',
+    stage: '#9CA3AF',
+    body: '#1B1E26',
+    pill: '#161B22',
+    pillInk: '#F0F6FC',
+    pillLine: '#30363D',
+    selected: BLUE,
+    selectedInk: '#FFFFFF',
+    offTop: '#2A2E37',
+    offLeft: '#22262E',
+    offRight: '#1B1E26',
+  },
 };
-
-function iso(col: number, row: number): { x: number; y: number } {
-  return { x: (col - row) * TILE, y: (col + row) * TILE * 0.5 };
-}
-
-function fitScale(w: number, h: number): number {
-  return Math.min(1.08, Math.max(0.45, Math.min(w / 840, h / 430)));
-}
-
-export function toScreen(col: number, row: number, view: View, w: number, h: number): { x: number; y: number } {
-  const p = iso(col, row);
-  const s = view.zoom * fitScale(w, h);
-  return {
-    x: w / 2 + view.panX + s * p.x,
-    y: h / 2 + view.panY + s * p.y + 12 * s,
-  };
-}
 
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function tint(hex: string, toward: 'white' | 'black', amount: number): string {
+function mix(hex: string, toward: 'white' | 'black', amount: number): string {
   const [r, g, b] = rgb(hex);
   const target = toward === 'white' ? 255 : 0;
   const f = (c: number) => Math.round(c + (target - c) * amount);
   return `rgb(${f(r)}, ${f(g)}, ${f(b)})`;
 }
 
+function luminance(hex: string): number {
+  const channel = (c: number): number => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const [r, g, b] = rgb(hex);
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+/** WCAG contrast ratio between two hex colours. */
+export function contrastRatio(a: string, b: string): number {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** Lowest contrast between label text and its pill, plain or selected. WCAG AA needs 4.5. */
+export function labelContrast(finish: Finish): number {
+  const p = PALETTES[finish];
+  return Math.min(contrastRatio(p.pillInk, p.pill), contrastRatio(p.selectedInk, p.selected));
+}
+
 function validHex(value: string | null): string {
   return value && /^#[0-9a-f]{6}$/i.test(value) ? value : BLUE;
 }
 
-function path(ctx: CanvasRenderingContext2D, points: Array<[number, number]>): void {
+function signalColor(signal: PlainSignal): string {
+  if (signal === 'pass') return PASS;
+  if (signal === 'stop') return STOP;
+  return IDLE;
+}
+
+interface Faces {
+  top: string;
+  left: string;
+  right: string;
+}
+
+function facesFor(node: SceneNode, accent: string, pal: Palette, finish: Finish): Faces {
+  if (node.pending || !node.ok) return { top: pal.offTop, left: pal.offLeft, right: pal.offRight };
+  if (finish === 'dark') {
+    return { top: mix(accent, 'white', 0.2), left: mix(accent, 'black', 0.12), right: mix(accent, 'black', 0.38) };
+  }
+  return { top: mix(accent, 'white', 0.42), left: mix(accent, 'white', 0.14), right: '#FFFFFF' };
+}
+
+interface Projection {
+  tilt: number;
+  relief: number;
+}
+
+interface Pt {
+  x: number;
+  y: number;
+}
+
+interface Frame {
+  proj: Projection;
+  scale: number;
+  ox: number;
+  oy: number;
+  sx: number;
+  sy: number;
+}
+
+interface Paint {
+  ctx: DrawContext;
+  f: Frame;
+  pal: Palette;
+  finish: Finish;
+  accent: string;
+  running: boolean;
+  time: number;
+  speed: number;
+  selectedId: string | null;
+  lw: number;
+}
+
+function projectionFor(camera: Camera): Projection {
+  const e = (Number(camera) * Math.PI) / 180;
+  // Relief keeps at least half strength at 88 degrees, so silhouettes still read from above.
+  return { tilt: Math.sin(e), relief: Math.max(Math.cos(e), 0.5) };
+}
+
+/** Plan position of grid point (x, y) at height z, before scale and pan. The azimuth is 45 degrees, as on the prototype. */
+function plan(x: number, y: number, z: number, p: Projection): [number, number] {
+  return [(x - y) * Math.SQRT1_2 * K, (x + y) * Math.SQRT1_2 * p.tilt * K - z * UNIT * p.relief];
+}
+
+function toPx(f: Frame, x: number, y: number, z: number): Pt {
+  const [X, Y] = plan(x, y, z, f.proj);
+  return { x: f.sx + f.scale * (X - f.ox), y: f.sy + f.scale * (Y - f.oy) };
+}
+
+/** Fits the scene into the canvas. The fixed frame box keeps the view steady while a build streams in. */
+function frameFor(scene: Scene, opts: FrameOptions): Frame {
+  const proj = projectionFor(opts.camera);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  const take = (x0: number, x1: number, y0: number, y1: number, z: number): void => {
+    for (const x of [x0, x1]) {
+      for (const y of [y0, y1]) {
+        const [X, Y] = plan(x, y, z, proj);
+        minX = Math.min(minX, X);
+        maxX = Math.max(maxX, X);
+        minY = Math.min(minY, Y);
+        maxY = Math.max(maxY, Y);
+      }
+    }
+  };
+  const frame = FRAME_BOX;
+  take(frame.minCol, frame.maxCol, frame.minRow, frame.maxRow, 0);
+  take(frame.minCol, frame.maxCol, frame.minRow, frame.maxRow, frame.maxZ);
+  for (const node of scene.nodes) {
+    const half = node.span / 2;
+    take(node.col - half, node.col + half, node.row - half, node.row + half, 0);
+    take(node.col - half, node.col + half, node.row - half, node.row + half, node.height + 0.8);
+  }
+  const fit = clamp(
+    Math.min((opts.width - 2 * FIT_PAD) / (maxX - minX), (opts.height - 2 * FIT_PAD) / (maxY - minY)),
+    MIN_FIT,
+    MAX_FIT,
+  );
+  return {
+    proj,
+    scale: fit * opts.view.zoom,
+    ox: (minX + maxX) / 2,
+    oy: (minY + maxY) / 2,
+    sx: opts.width / 2 + opts.view.panX,
+    sy: opts.height / 2 + opts.view.panY,
+  };
+}
+
+interface Box3 {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  z0: number;
+  z1: number;
+}
+
+interface Foot {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+}
+
+function footOf(node: SceneNode, inset = 0): Foot {
+  const half = node.span / 2 - inset;
+  return { x0: node.col - half, x1: node.col + half, y0: node.row - half, y1: node.row + half };
+}
+
+function ground(f: Frame, x0: number, x1: number, y0: number, y1: number): Pt[] {
+  return [toPx(f, x0, y0, 0), toPx(f, x1, y0, 0), toPx(f, x1, y1, 0), toPx(f, x0, y1, 0)];
+}
+
+function trace(ctx: DrawContext, pts: Pt[], closed: boolean): void {
   ctx.beginPath();
-  points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+  pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  if (closed) ctx.closePath();
+}
+
+/** Fills and/or strokes a closed polygon. */
+function shape(ctx: DrawContext, pts: Pt[], fill: string | null, stroke: string | null, lw: number): void {
+  trace(ctx, pts, true);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+}
+
+/** Draws an upright block. Only the faces toward the viewer show: the +col and +row sides. */
+function drawBox(ctx: DrawContext, f: Frame, b: Box3, faces: Faces, ink: string, lw: number): void {
+  const at = (x: number, y: number, z: number): Pt => toPx(f, x, y, z);
+  shape(ctx, [at(b.x0, b.y1, b.z0), at(b.x1, b.y1, b.z0), at(b.x1, b.y1, b.z1), at(b.x0, b.y1, b.z1)], faces.left, ink, lw);
+  shape(ctx, [at(b.x1, b.y0, b.z0), at(b.x1, b.y1, b.z0), at(b.x1, b.y1, b.z1), at(b.x1, b.y0, b.z1)], faces.right, ink, lw);
+  shape(ctx, [at(b.x0, b.y0, b.z1), at(b.x1, b.y0, b.z1), at(b.x1, b.y1, b.z1), at(b.x0, b.y1, b.z1)], faces.top, ink, lw);
+}
+
+interface Run {
+  edge: SceneEdge;
+  index: number;
+  pts: Pt[];
+  cum: number[];
+  total: number;
+}
+
+function runOf(edge: SceneEdge, index: number, f: Frame): Run | null {
+  if (edge.path.length < 2) return null;
+  const pts = edge.path.map(([c, r]) => toPx(f, (c + 0.5) / LATTICE, (r + 0.5) / LATTICE, 0));
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) {
+    cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  }
+  return { edge, index, pts, cum, total: cum[cum.length - 1] || 1 };
+}
+
+/** Point a fraction t (0 to 1) of the way along a run. */
+function pointAt(run: Run, t: number): Pt {
+  const target = t * run.total;
+  let i = 1;
+  while (i < run.cum.length - 1 && run.cum[i] < target) i++;
+  const len = run.cum[i] - run.cum[i - 1] || 1;
+  const k = clamp((target - run.cum[i - 1]) / len, 0, 1);
+  const a = run.pts[i - 1];
+  const b = run.pts[i];
+  return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+}
+function px(p: Paint, base: number): number {
+  return base * clamp(p.f.scale, 0.6, 1.6);
+}
+
+function rgba(hex: string, alpha: number): string {
+  const [r, g, b] = rgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function dot(ctx: DrawContext, at: Pt, radius: number, fill: string): void {
+  ctx.beginPath();
+  ctx.arc(at.x, at.y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function column(x: number, y: number, half: number, z0: number, z1: number): Box3 {
+  return { x0: x - half, x1: x + half, y0: y - half, y1: y + half, z0, z1 };
+}
+
+function plinth(node: SceneNode, inset: number, height: number): Box3 {
+  const foot = footOf(node, inset);
+  return { x0: foot.x0, x1: foot.x1, y0: foot.y0, y1: foot.y1, z0: 0, z1: height };
+}
+
+const LEGS: ReadonlyArray<readonly [number, number]> = [
+  [-0.35, -0.35],
+  [0.35, -0.35],
+  [0.35, 0.35],
+  [-0.35, 0.35],
+];
+
+// Each silhouette is built from boxes, poles and lamps so the six kinds read apart at a glance.
+
+function drawGate(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  drawBox(ctx, f, plinth(node, 0.1, 0.3), faces, pal.ink, lw);
+  drawBox(ctx, f, column(cx - 0.8, cy, 0.14, 0.3, h), faces, pal.ink, lw);
+  drawBox(ctx, f, column(cx + 0.8, cy, 0.14, 0.3, h), faces, pal.ink, lw);
+  drawBox(ctx, f, { x0: cx - 0.95, x1: cx + 0.95, y0: cy - 0.14, y1: cy + 0.14, z0: h - 0.45, z1: h }, faces, pal.ink, lw);
+  dot(ctx, toPx(f, cx, cy, h + 0.25), px(p, 4), node.ok ? BLUE : IDLE);
+}
+
+function drawBeacon(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  drawBox(ctx, f, plinth(node, 0.1, 0.25), faces, pal.ink, lw);
+  drawBox(ctx, f, column(cx, cy, 0.08, 0.25, h), faces, pal.ink, lw);
+  const lamp = toPx(f, cx, cy, h + 0.1);
+  if (p.running && node.lamp) {
+    const phase = (p.time * p.speed * 0.6) % 1;
+    ctx.beginPath();
+    ctx.arc(lamp.x, lamp.y, px(p, 4 + 14 * phase), 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(BLUE, 0.6 * (1 - phase));
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+  dot(ctx, lamp, px(p, 4), node.lamp ? BLUE : IDLE);
+}
+
+function drawMine(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  drawBox(ctx, f, plinth(node, 0.08, h), faces, pal.ink, lw);
+  const apex = toPx(f, cx, cy, h + 1.5);
+  for (const [dx, dy] of LEGS) {
+    trace(ctx, [toPx(f, cx + dx, cy + dy, h), apex], false);
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = lw * 1.3;
+    ctx.stroke();
+  }
+  drawBox(ctx, f, column(cx, cy, 0.16, h + 1.35, h + 1.55), faces, pal.ink, lw);
+}
+
+function drawSmelter(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  drawBox(ctx, f, plinth(node, 0.2, h), faces, pal.ink, lw);
+  drawBox(ctx, f, column(cx + 0.45, cy - 0.45, 0.2, h, h + 1.1), faces, pal.ink, lw);
+  dot(ctx, toPx(f, cx, cy + node.span / 2 - 0.2, h * 0.5), px(p, 4.5), signalColor(node.signal));
+  dot(ctx, toPx(f, cx, cy + node.span / 2 - 0.2, h * 0.5), px(p, 2), pal.ink);
+}
+
+function drawRefinery(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  const foot = footOf(node, 0.25);
+  drawBox(ctx, f, plinth(node, 0.25, h), faces, pal.ink, lw);
+  const z0 = h * 0.4;
+  const z1 = h * 0.7;
+  const y = foot.y1;
+  shape(
+    ctx,
+    [toPx(f, foot.x0 + 0.3, y, z0), toPx(f, foot.x1 - 0.3, y, z0), toPx(f, foot.x1 - 0.3, y, z1), toPx(f, foot.x0 + 0.3, y, z1)],
+    node.lamp ? BLUE : IDLE,
+    pal.ink,
+    lw * 0.8,
+  );
+  if (node.ok && node.crate > 0) {
+    const s = 0.25 + 0.5 * node.crate;
+    const x0 = foot.x1 + 0.35;
+    drawBox(ctx, f, { x0, x1: x0 + s, y0: cy - s / 2, y1: cy + s / 2, z0: 0, z1: s }, faces, pal.ink, lw);
+  }
+}
+
+function drawAssembler(p: Paint, node: SceneNode, faces: Faces): void {
+  const { ctx, f, pal, lw } = p;
+  const cx = node.col;
+  const cy = node.row;
+  const h = node.height;
+  const foot = footOf(node, 0.2);
+  drawBox(ctx, f, plinth(node, 0.2, h), faces, pal.ink, lw);
+  const apex = toPx(f, cx, cy, h + 0.9);
+  const rim = (x: number, y: number): Pt => toPx(f, x, y, h);
+  shape(ctx, [rim(foot.x1, foot.y0), rim(foot.x1, foot.y1), apex], faces.right, pal.ink, lw);
+  shape(ctx, [rim(foot.x0, foot.y1), rim(foot.x1, foot.y1), apex], faces.left, pal.ink, lw);
+}
+
+function drawNode(p: Paint, node: SceneNode): void {
+  const faces = facesFor(node, p.accent, p.pal, p.finish);
+  switch (node.kind) {
+    case 'gate':
+      drawGate(p, node, faces);
+      break;
+    case 'beacon':
+      drawBeacon(p, node, faces);
+      break;
+    case 'mine':
+      drawMine(p, node, faces);
+      break;
+    case 'smelter':
+      drawSmelter(p, node, faces);
+      break;
+    case 'refinery':
+      drawRefinery(p, node, faces);
+      break;
+    case 'assembler':
+      drawAssembler(p, node, faces);
+      break;
+  }
+  if (node.id === p.selectedId) {
+    const foot = footOf(node, -0.1);
+    trace(p.ctx, ground(p.f, foot.x0, foot.x1, foot.y0, foot.y1), true);
+    p.ctx.strokeStyle = p.pal.selected;
+    p.ctx.lineWidth = p.lw * 2;
+    p.ctx.stroke();
+  }
+}
+
+/** Points shifted sideways by d pixels, used for the plain-fetch lane beside a belt. */
+function offsetPts(pts: Pt[], d: number): Pt[] {
+  return pts.map((at, i) => {
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[Math.min(pts.length - 1, i + 1)];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: at.x - (dy / len) * d, y: at.y + (dx / len) * d };
+  });
+}
+
+function drawBelts(p: Paint, runs: Run[], byId: Map<string, SceneNode>): void {
+  const { ctx, pal, f, time, running, speed } = p;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const run of runs) {
+    const width = (1.5 + run.edge.width * 1.2) * clamp(f.scale, 0.6, 1.4);
+    trace(ctx, run.pts, false);
+    ctx.strokeStyle = pal.belt;
+    ctx.lineWidth = width + 2;
+    ctx.setLineDash([]);
+    ctx.stroke();
+    trace(ctx, run.pts, false);
+    ctx.strokeStyle = pal.run;
+    ctx.lineWidth = width;
+    ctx.setLineDash([4, 6]);
+    ctx.lineDashOffset = running ? -time * speed * 12 : 0;
+    ctx.stroke();
+    const target = byId.get(run.edge.to);
+    if (target?.kind === 'smelter') {
+      trace(ctx, offsetPts(run.pts, width * 0.9 + 2), false);
+      ctx.strokeStyle = signalColor(target.signal);
+      ctx.lineWidth = 2;
+      ctx.setLineDash([]);
+      ctx.stroke();
+    }
+    for (let k = 0; k < 2; k++) {
+      const t = (k / 2 + run.index * 0.37 + (running ? time * speed * 0.08 : 0)) % 1;
+      dot(ctx, pointAt(run, t), px(p, 2.6), pal.run);
+    }
+  }
+  ctx.setLineDash([]);
+  ctx.lineDashOffset = 0;
+}
+
+const LABEL_FONT = '600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+const STAGE_FONT = '600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+const LABEL_GAP = 4;
+const LABEL_RADIUS = 4;
+
+function pillPath(ctx: DrawContext, x: number, y: number, w: number, h: number, r: number): void {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
 
-function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number, view: View): void {
-  ctx.strokeStyle = 'rgba(0, 0, 0, 0.065)';
-  ctx.lineWidth = 1;
-  for (let i = -GRID_RANGE; i <= GRID_RANGE; i++) {
-    const a = toScreen(i, -GRID_RANGE, view, w, h);
-    const b = toScreen(i, GRID_RANGE, view, w, h);
-    ctx.beginPath();
+/** Label pill on the side the layout reserved. A pushed-out label keeps its stacking shift in screen pixels. */
+function drawLabel(p: Paint, node: SceneNode): void {
+  const { ctx, f, pal } = p;
+  const box = node.labelBox;
+  const half = node.span / 2;
+  const h = box.y1 - box.y0;
+  const w = box.x1 - box.x0;
+  const above = box.y0 < node.row * TILE;
+  const reserved = above ? (node.row - half) * TILE - h - LABEL_GAP : (node.row + half) * TILE + LABEL_GAP;
+  const shift = above ? reserved - box.y0 : box.y0 - reserved;
+  const anchor = above ? toPx(f, node.col, node.row - half, node.height) : toPx(f, node.col, node.row + half, 0);
+  const x = anchor.x - w / 2;
+  const y = above ? anchor.y - LABEL_GAP - h - shift : anchor.y + LABEL_GAP + shift;
+  const selected = node.id === p.selectedId;
+  pillPath(ctx, x, y, w, h, LABEL_RADIUS);
+  ctx.fillStyle = selected ? pal.selected : pal.pill;
+  ctx.fill();
+  if (!selected) {
+    ctx.strokeStyle = pal.pillLine;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  ctx.font = LABEL_FONT;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = selected ? pal.selectedInk : pal.pillInk;
+  ctx.fillText(node.label, x + w / 2, y + h / 2);
+}
+
+function drawStages(p: Paint): void {
+  const { ctx, f, pal } = p;
+  ctx.font = STAGE_FONT;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = pal.stage;
+  for (const stage of STAGES) {
+    const at = toPx(f, stage.u, FRAME_BOX.minRow, 0);
+    ctx.fillText(stage.label, at.x, at.y - 8);
+  }
+}
+
+function drawGrid(p: Paint): void {
+  const { ctx, f, pal } = p;
+  ctx.beginPath();
+  for (let c = FRAME_BOX.minCol; c <= FRAME_BOX.maxCol; c++) {
+    const a = toPx(f, c, FRAME_BOX.minRow, 0);
+    const b = toPx(f, c, FRAME_BOX.maxRow, 0);
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
-    ctx.stroke();
-    const c = toScreen(-GRID_RANGE, i, view, w, h);
-    const d = toScreen(GRID_RANGE, i, view, w, h);
-    ctx.beginPath();
-    ctx.moveTo(c.x, c.y);
-    ctx.lineTo(d.x, d.y);
-    ctx.stroke();
   }
-}
-
-function drawStageHeaders(ctx: CanvasRenderingContext2D, w: number, h: number, view: View): void {
-  const s = view.zoom * fitScale(w, h);
-  if (s < 0.5) return;
-  const stages: Array<[number, string]> = [
-    [-4.4, '01 · GATE & BRAND'],
-    [-1.85, '02 · URL MINES'],
-    [0.55, '03 · SMELTERS'],
-    [2.55, '04 · REFINERIES'],
-    [4.55, '05 · ASSEMBLERS'],
-  ];
-  const size = Math.round(Math.min(12, Math.max(9, 10 * s)));
-  ctx.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-  for (const [u, title] of stages) {
-    const p = toScreen(u - 6.0, -6.0 - u, view, w, h);
-    ctx.fillText(title, p.x, p.y);
+  for (let r = FRAME_BOX.minRow; r <= FRAME_BOX.maxRow; r++) {
+    const a = toPx(f, FRAME_BOX.minCol, r, 0);
+    const b = toPx(f, FRAME_BOX.maxCol, r, 0);
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
   }
-}
-
-function drawBox(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  s: number,
-  kind: SceneNode['kind'],
-  fills: { top: string; left: string; right: string },
-  selected: boolean
-): void {
-  const hw = BOX_R * s;
-  const hh = BOX_R * 0.5 * s;
-  const height = HEIGHT[kind];
-  const topY = y - UNIT * height * s;
-
-  // Ground shadow
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-  path(ctx, [
-    [x, y - hh + 4 * s],
-    [x + hw + 5 * s, y + 4 * s],
-    [x, y + hh + 6 * s],
-    [x - hw + 2 * s, y + 4 * s],
-  ]);
-  ctx.fill();
-
-  ctx.lineWidth = Math.max(1.1, 1.35 * s);
-  ctx.strokeStyle = INK;
-  ctx.lineJoin = 'round';
-
-  path(ctx, [[x - hw, topY], [x, topY + hh], [x, y + hh], [x - hw, y]]);
-  ctx.fillStyle = fills.left;
-  ctx.fill();
+  ctx.strokeStyle = pal.grid;
+  ctx.lineWidth = 1;
   ctx.stroke();
-
-  path(ctx, [[x, topY + hh], [x + hw, topY], [x + hw, y], [x, y + hh]]);
-  ctx.fillStyle = fills.right;
-  ctx.fill();
-  ctx.stroke();
-
-  path(ctx, [[x, topY - hh], [x + hw, topY], [x, topY + hh], [x - hw, topY]]);
-  ctx.fillStyle = fills.top;
-  ctx.fill();
-  ctx.stroke();
-
-  // Subtle architectural detail per machine type
-  if (kind === 'gate') {
-    ctx.beginPath();
-    ctx.moveTo(x, topY);
-    ctx.lineTo(x, topY - 14 * s);
-    ctx.stroke();
-    ctx.fillStyle = BLUE;
-    ctx.beginPath();
-    ctx.arc(x, topY - 15 * s, 3 * s, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  } else if (kind === 'smelter' || kind === 'refinery') {
-    ctx.fillStyle = PAPER;
-    ctx.beginPath();
-    ctx.ellipse(x, topY, hw * 0.42, hh * 0.42, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  } else if (kind === 'assembler') {
-    ctx.fillStyle = BLUE;
-    path(ctx, [
-      [x, topY - hh * 0.42],
-      [x + hw * 0.42, topY],
-      [x, topY + hh * 0.42],
-      [x - hw * 0.42, topY],
-    ]);
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  if (selected) {
-    const grow = 6 * s;
-    ctx.strokeStyle = BLUE;
-    ctx.lineWidth = 2.6 * s;
-    path(ctx, [
-      [x, topY - hh - grow],
-      [x + hw + grow, topY],
-      [x, topY + hh + grow],
-      [x - hw - grow, topY],
-    ]);
-    ctx.stroke();
-  }
 }
 
-function drawKeycapLabel(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, s: number, selected: boolean): void {
-  const size = Math.round(Math.min(12, Math.max(9, 10 * s)));
-  ctx.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`;
-  const upper = text.toUpperCase();
-  const metrics = ctx.measureText(upper);
-  const padX = 6 * s;
-  const boxW = metrics.width + padX * 2;
-  const boxH = size + 6 * s;
-  const rx = x - boxW / 2;
-  const ry = y - boxH;
-  const rad = 5 * s;
-
-  ctx.beginPath();
-  ctx.roundRect(rx, ry, boxW, boxH, rad);
-  ctx.fillStyle = selected ? BLUE : 'rgba(255, 255, 255, 0.94)';
-  ctx.fill();
-  ctx.lineWidth = Math.max(1, 1.1 * s);
-  ctx.strokeStyle = selected ? BLUE : 'rgba(0, 0, 0, 0.75)';
-  ctx.stroke();
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = selected ? PAPER : INK;
-  ctx.fillText(upper, x, ry + boxH / 2 + 0.5);
+/** Machines are drawn back to front, so the ones nearer the viewer (larger col + row) paint last. */
+function drawOrder(nodes: SceneNode[]): SceneNode[] {
+  return [...nodes].sort((a, b) => a.col + a.row - (b.col + b.row) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-// Compute a clean isometric L-shaped belt polyline through a midpoint corner.
-function beltPoints(
-  a: SceneNode,
-  b: SceneNode,
-  view: View,
-  w: number,
-  h: number
-): Array<{ x: number; y: number }> {
-  const pa = toScreen(a.col, a.row, view, w, h);
-  const pb = toScreen(b.col, b.row, view, w, h);
-  const midCol = (a.col + b.col) / 2;
-  const elbow = toScreen(midCol, a.row + (b.row - a.row) * 0.15, view, w, h);
-  return [pa, elbow, pb];
-}
-
-function pointAlong(pts: Array<{ x: number; y: number }>, t: number): { x: number; y: number } {
-  const d0 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-  const d1 = Math.hypot(pts[2].x - pts[1].x, pts[2].y - pts[1].y);
-  const total = d0 + d1 || 1;
-  const dist = t * total;
-  if (dist <= d0) {
-    const f = d0 ? dist / d0 : 0;
-    return { x: pts[0].x + (pts[1].x - pts[0].x) * f, y: pts[0].y + (pts[1].y - pts[0].y) * f };
-  }
-  const f = d1 ? (dist - d0) / d1 : 0;
-  return { x: pts[1].x + (pts[2].x - pts[1].x) * f, y: pts[1].y + (pts[2].y - pts[1].y) * f };
-}
-
-function drawCrawlerBot(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, accent: string): void {
-  const r = 4.2 * s;
-  ctx.fillStyle = PAPER;
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = Math.max(1, 1.1 * s);
-  ctx.beginPath();
-  ctx.roundRect(x - r, y - r * 1.2, r * 2, r * 1.6, 2 * s);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = accent;
-  ctx.fillRect(x - r * 0.55, y - r * 0.75, r * 1.1, r * 0.55);
-}
-
-export function nodeCenter(node: SceneNode, view: View, w: number, h: number): { x: number; y: number } {
-  const p = toScreen(node.col, node.row, view, w, h);
-  const s = view.zoom * fitScale(w, h);
-  return { x: p.x, y: p.y - UNIT * HEIGHT[node.kind] * s * 0.5 };
-}
-
-export function hitTest(scene: Scene, view: View, w: number, h: number, px: number, py: number): string | null {
-  const s = view.zoom * fitScale(w, h);
-  let best: { id: string; distance: number } | null = null;
-  for (const node of scene.nodes) {
-    const c = nodeCenter(node, view, w, h);
-    const radius = BOX_R * s * 1.45;
-    const distance = Math.hypot(px - c.x, py - c.y);
-    if (distance <= radius && (!best || distance < best.distance)) best = { id: node.id, distance };
-  }
-  return best?.id ?? null;
-}
-
-export function drawScene(
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  scene: Scene,
-  view: View,
-  opts: DrawOptions
-): void {
-  const s = view.zoom * fitScale(w, h);
-  const accent = validHex(opts.accent);
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, w, h);
-  drawGrid(ctx, w, h, view);
-  drawStageHeaders(ctx, w, h, view);
-
-  const byId = new Map(scene.nodes.map((n) => [n.id, n]));
-  const pos = new Map(scene.nodes.map((n) => [n.id, toScreen(n.col, n.row, view, w, h)]));
-  const edgePaths: Array<Array<{ x: number; y: number }>> = [];
-
-  // Pass 1: Isometric conveyor tracks
-  scene.edges.forEach((edge, i) => {
-    const na = byId.get(edge.from);
-    const nb = byId.get(edge.to);
-    if (!na || !nb) return;
-    const pts = beltPoints(na, nb, view, w, h);
-    edgePaths.push(pts);
-
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.14)';
-    ctx.lineWidth = Math.max(2, 4.5 * s);
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    ctx.lineTo(pts[1].x, pts[1].y);
-    ctx.lineTo(pts[2].x, pts[2].y);
-    ctx.stroke();
-
-    ctx.strokeStyle = opts.running ? BLUE : 'rgba(37, 99, 235, 0.45)';
-    ctx.lineWidth = Math.max(1.2, 2 * s);
-    ctx.setLineDash([7 * s, 9 * s]);
-    ctx.lineDashOffset = opts.running ? -opts.time * opts.speed * 42 * s + i * 3 : 0;
-    ctx.stroke();
-    ctx.setLineDash([]);
-  });
-
-  // Pass 2: Autonomous crawler bots riding conveyors
-  for (let i = 0; i < edgePaths.length; i++) {
-    const pts = edgePaths[i];
-    const bots = i < 6 ? 1 : 2;
-    for (let k = 0; k < bots; k++) {
-      const t = ((opts.running ? opts.time * opts.speed * 0.16 : 0.35) + i * 0.23 + k * 0.5) % 1;
-      const pt = pointAlong(pts, t);
-      drawCrawlerBot(ctx, pt.x, pt.y - 3 * s, s, accent);
+function boundsOf(f: Frame, node: SceneNode): { x0: number; y0: number; x1: number; y1: number } {
+  const foot = footOf(node);
+  const pts: Pt[] = [];
+  for (const x of [foot.x0, foot.x1]) {
+    for (const y of [foot.y0, foot.y1]) {
+      pts.push(toPx(f, x, y, 0), toPx(f, x, y, node.height + 1.6));
     }
   }
+  return {
+    x0: Math.min(...pts.map((at) => at.x)),
+    y0: Math.min(...pts.map((at) => at.y)),
+    x1: Math.max(...pts.map((at) => at.x)),
+    y1: Math.max(...pts.map((at) => at.y)),
+  };
+}
 
-  // Pass 3: Isometric factory machines back-to-front
-  const ordered = [...scene.nodes].sort((a, b) => a.col + a.row - (b.col + b.row) || a.col - b.col);
-  for (const node of ordered) {
-    const p = pos.get(node.id);
-    if (!p) continue;
-    const fills = node.ok
-      ? { top: tint(accent, 'white', 0.42), left: tint(accent, 'white', 0.14), right: PAPER }
-      : { top: '#F3F4F6', left: '#E5E7EB', right: PAPER };
-    drawBox(ctx, p.x, p.y, s, node.kind, fills, node.id === opts.selectedId);
+/** Id of the machine under a point in CSS pixels, or null. Labels are not hit-tested. */
+export function hitTest(scene: Scene, opts: FrameOptions, x: number, y: number): string | null {
+  const f = frameFor(scene, opts);
+  let hit: string | null = null;
+  for (const node of drawOrder(scene.nodes)) {
+    const b = boundsOf(f, node);
+    if (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) hit = node.id;
   }
+  return hit;
+}
 
-  // Pass 4: Keycap pill labels drawn above everything so no box occludes text
-  for (const node of ordered) {
-    const p = pos.get(node.id);
-    if (!p) continue;
-    const labelY = p.y - UNIT * HEIGHT[node.kind] * s - BOX_R * 0.5 * s - (node.kind === 'gate' ? 18 : 6) * s;
-    drawKeycapLabel(ctx, node.label, p.x, labelY, s, node.id === opts.selectedId);
+/** Screen position of a machine's centre in CSS pixels, or null when the id is not in the scene. */
+export function nodeCenter(scene: Scene, opts: FrameOptions, id: string): { x: number; y: number } | null {
+  const node = scene.nodes.find((candidate) => candidate.id === id);
+  if (!node) return null;
+  return toPx(frameFor(scene, opts), node.col, node.row, node.height / 2);
+}
+
+/**
+ * Paints the whole scene into a context sized width x height in CSS pixels. The caller sets any
+ * device-pixel scale first. It touches no DOM, so it also runs on an OffscreenCanvas.
+ */
+export function drawScene(ctx: DrawContext, scene: Scene, opts: DrawOptions): void {
+  const pal = PALETTES[opts.finish];
+  const f = frameFor(scene, opts);
+  ctx.save();
+  ctx.fillStyle = pal.background;
+  ctx.fillRect(0, 0, opts.width, opts.height);
+  const p: Paint = {
+    ctx,
+    f,
+    pal,
+    finish: opts.finish,
+    accent: validHex(opts.accent),
+    running: opts.running,
+    time: opts.time,
+    speed: opts.speed,
+    selectedId: opts.selectedId,
+    lw: clamp(f.scale, 0.8, 1.5),
+  };
+  const order = drawOrder(scene.nodes);
+  const byId = new Map(scene.nodes.map((node) => [node.id, node] as const));
+  drawGrid(p);
+  if (opts.labels) drawStages(p);
+  for (const node of order) {
+    const foot = footOf(node, -0.12);
+    shape(ctx, ground(f, foot.x0, foot.x1, foot.y0, foot.y1), pal.shadow, null, 0);
   }
+  const runs: Run[] = [];
+  scene.edges.forEach((edge, index) => {
+    const run = runOf(edge, index, f);
+    if (run) runs.push(run);
+  });
+  drawBelts(p, runs, byId);
+  for (const node of order) drawNode(p, node);
+  if (opts.labels) {
+    for (const node of order) drawLabel(p, node);
+  }
+  ctx.restore();
 }

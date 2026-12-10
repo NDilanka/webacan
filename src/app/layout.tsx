@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from 'next';
 import { Doto, Rethink_Sans } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '@/lib/og-card';
 
 const rethink = Rethink_Sans({ subsets: ['latin'], variable: '--font-rethink', display: 'swap' });
 const doto = Doto({ subsets: ['latin'], variable: '--font-doto', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'WebAcan · Factorio Map of the Live Internet',
+  metadataBase: new URL(SITE_URL),
+  title: 'WebAcan — Live Agent Factory Map of Any Website',
   description:
-    'Point WebAcan at any website and watch a Factorio-style factory built from real Context.dev responses: URLs mapped, pages turned into Markdown, brand colors extracted.',
+    'Point WebAcan at any website and watch a live agent factory map built from real Context.dev responses: URLs mapped, pages turned into Markdown, brand colors extracted.',
   openGraph: {
-    title: 'WebAcan · Factorio Map of the Live Internet',
-    description: 'A playable factory map of any live website, powered by Context.dev.',
+    title: 'WebAcan — Live Agent Factory Map of Any Website',
+    description: 'A live agent factory map of any website, powered by Context.dev.',
     type: 'website',
   },
 };

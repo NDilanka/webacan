@@ -1,7 +1,9 @@
 import type { CallMeta } from './types';
 
 const API_BASE = 'https://api.context.dev/v1';
-const REQUEST_TIMEOUT_MS = 30_000;
+export const REQUEST_TIMEOUT_MS = 15_000;
+export const TIMEOUT_MESSAGE = `Context.dev did not respond within ${REQUEST_TIMEOUT_MS / 1000} s.`;
+const NETWORK_MESSAGE = 'Could not reach Context.dev.';
 
 export type ApiResult =
   | { ok: true; json: any; call: CallMeta }
@@ -11,7 +13,7 @@ function num(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
-function emptyCall(endpoint: string): CallMeta {
+export function emptyCall(endpoint: string): CallMeta {
   return {
     endpoint,
     httpStatus: null,
@@ -44,13 +46,13 @@ async function request(
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
-      cache: 'no-store',
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
-  } catch {
+  } catch (error) {
+    const timedOut = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
     return {
       ok: false,
-      error: 'Context.dev did not respond in time.',
+      error: timedOut ? TIMEOUT_MESSAGE : NETWORK_MESSAGE,
       call: { ...emptyCall(endpoint), latencyMs: Math.round(performance.now() - started) },
     };
   }

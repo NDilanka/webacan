@@ -36,11 +36,18 @@ export function isPrivateAddress(address: string): boolean {
   return true;
 }
 
-/** Resolves the domain and refuses it if any address is private, loopback, link-local or reserved. */
-export async function resolvePublicHost(domain: string): Promise<string[]> {
+export type LookupFn = (host: string) => Promise<Array<{ address: string }>>;
+
+const systemLookup: LookupFn = (host) => lookup(host, { all: true, verbatim: true });
+
+/**
+ * Resolves the domain and refuses it if any address is private, loopback, link-local or reserved.
+ * The lookup is injectable so tests can run without DNS.
+ */
+export async function resolvePublicHost(domain: string, lookupFn: LookupFn = systemLookup): Promise<string[]> {
   let records: Array<{ address: string }>;
   try {
-    records = await lookup(domain, { all: true, verbatim: true });
+    records = await lookupFn(domain);
   } catch {
     throw new HostError(`${domain} does not resolve in public DNS.`);
   }

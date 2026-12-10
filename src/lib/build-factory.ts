@@ -1,19 +1,55 @@
 import { callBrand, callMap, callScrape, type ApiResult } from './contextdev';
 import { normalizeHex, pickAccent } from './color';
+import { computeAxReport, medianOf, round4, tagPage } from './ax';
+import { probePage as livePageProbe, probeSite as liveSiteProbe, type ProbeOptions } from './probe';
 import { groupSectors, pickSamplePages, type MapUrl } from './sectors';
-import { resolvePublicHost } from './ssrf';
+import { resolvePublicHost, type LookupFn } from './ssrf';
 import type {
   BrandSummary,
+  CacheStatus,
   CallMeta,
   FactoryModel,
   FactoryTotals,
   GateSummary,
   MapSummary,
+  PageProbe,
   PageSummary,
+  SiteProbes,
+  StreamEvent,
 } from './types';
 
 export const MAP_LINKS = 100;
 export const SAMPLE_PAGES = 2;
+
+export interface ContextApi {
+  callMap: (domain: string, maxLinks: number) => Promise<ApiResult>;
+  callBrand: (domain: string) => Promise<ApiResult>;
+  callScrape: (url: string) => Promise<ApiResult>;
+}
+
+export interface ProbeApi {
+  probePage: (url: string, options?: ProbeOptions) => Promise<PageProbe>;
+  probeSite: (domain: string, options?: ProbeOptions) => Promise<SiteProbes>;
+}
+
+/** Injection points for tests, and a DNS result the caller already holds. */
+export interface BuildDeps {
+  api?: Partial<ContextApi>;
+  probes?: Partial<ProbeApi>;
+  lookup?: LookupFn;
+  gate?: GateSummary;
+  onEvent?: (event: StreamEvent) => void;
+}
+
+interface Run {
+  api: ContextApi;
+  probes: ProbeApi;
+  probeOptions: ProbeOptions;
+  emit: (event: StreamEvent) => void;
+}
+
+const liveApi: ContextApi = { callMap, callBrand, callScrape };
+const liveProbes: ProbeApi = { probePage: livePageProbe, probeSite: liveSiteProbe };
 
 function str(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
@@ -22,6 +58,13 @@ function str(value: unknown): string | null {
 function truncate(value: string | null, max: number): string | null {
   if (!value) return null;
   return value.length > max ? `${value.slice(0, max - 3)}...` : value;
+}
+
+/** Resolves the domain and refuses private answers. Throws HostError, which spends no credits. */
+export async function resolveGate(domain: string, lookup?: LookupFn): Promise<GateSummary> {
+  const started = performance.now();
+  const addresses = await resolvePublicHost(domain, lookup);
+  return { ok: true, addresses, error: null, latencyMs: Math.round(performance.now() - started) };
 }
 
 function summarizeMap(result: ApiResult): { summary: MapSummary; urls: MapUrl[] } {
@@ -119,74 +162,167 @@ function summarizePage(result: ApiResult, url: string, kind: 'home' | 'sample'):
     jsonLdBlocks: Array.isArray(json?.metadata?.jsonLd) ? json.metadata.jsonLd.length : 0,
     headingCount: Array.isArray(json?.metadata?.headings) ? json.metadata.headings.length : 0,
     call: result.call,
+    tags: [],
   };
 }
 
-function round4(value: number): number {
-  return Math.round(value * 10000) / 10000;
-}
-
-/**
- * Builds one factory from live Context.dev responses.
- * Credits per fresh domain: 1 map + 10 brand + 1 per scraped page (home + up to SAMPLE_PAGES).
- */
-export async function buildFactory(domain: string, source: 'preset' | 'live'): Promise<FactoryModel> {
-  const started = performance.now();
-  const gateStarted = performance.now();
-  const addresses = await resolvePublicHost(domain);
-  const gate: GateSummary = {
-    ok: true,
-    addresses,
-    error: null,
-    latencyMs: Math.round(performance.now() - gateStarted),
-  };
-
-  const homeUrl = `https://${domain}/`;
-  const [mapResult, brandResult, homeResult] = await Promise.all([
-    callMap(domain, MAP_LINKS),
-    callBrand(domain),
-    callScrape(homeUrl),
-  ]);
-  const { summary: map, urls } = summarizeMap(mapResult);
-  const brand = summarizeBrand(brandResult);
-
-  const samples = pickSamplePages(domain, urls, map.sectors, SAMPLE_PAGES);
-  const sampleResults = await Promise.all(samples.map((url) => callScrape(url)));
-  const pages: PageSummary[] = [
-    summarizePage(homeResult, homeUrl, 'home'),
-    ...sampleResults.map((result, i) => summarizePage(result, samples[i] ?? homeUrl, 'sample')),
-  ];
-
+/** Totals across every Context.dev call and page. Balances stay internal; the public view nulls them. */
+export function summarizeTotals(input: {
+  map: MapSummary;
+  brand: BrandSummary;
+  pages: PageSummary[];
+  wallMs: number;
+}): FactoryTotals {
+  const { map, brand, pages, wallMs } = input;
   const calls: CallMeta[] = [map.call, brand.call, ...pages.map((p) => p.call)];
   const okPages = pages.filter((p) => p.ok);
   const htmlChars = okPages.reduce((sum, p) => sum + p.htmlChars, 0);
   const markdownChars = okPages.reduce((sum, p) => sum + p.markdownChars, 0);
-  const remaining = calls
-    .map((c) => c.creditsRemaining)
-    .filter((v): v is number => v !== null);
-  const totals: FactoryTotals = {
+  const balances = calls.flatMap((c) => (c.creditsRemaining === null ? [] : [c.creditsRemaining]));
+  const failureReasons = [
+    ...(map.ok ? [] : [`map: ${map.error}`]),
+    ...(brand.ok ? [] : [`brand: ${brand.error}`]),
+    ...pages.filter((p) => !p.ok).map((p) => `${p.kind} ${p.url}: ${p.error ?? 'failed'}`),
+  ];
+  return {
     apiCalls: calls.length,
     creditsConsumed: calls.reduce((sum, c) => sum + (c.creditsConsumed ?? 0), 0),
-    creditsRemaining: remaining.length ? Math.min(...remaining) : null,
-    wallMs: Math.round(performance.now() - started),
+    creditsRemaining: balances.length ? Math.min(...balances) : null,
+    wallMs,
     urlsDiscovered: map.urlCount,
     pagesOk: okPages.length,
     pagesTotal: pages.length,
     htmlChars,
     markdownChars,
     compressionRatio: htmlChars > 0 ? round4(markdownChars / htmlChars) : null,
+    medianCompressionRatio: medianOf(okPages.flatMap((p) => (p.compressionRatio === null ? [] : [p.compressionRatio]))),
+    partialFailure: failureReasons.length > 0,
+    failureReasons,
+  };
+}
+
+export interface ModelParts {
+  domain: string;
+  source: 'preset' | 'live';
+  builtAt: string;
+  cacheStatus: CacheStatus;
+  gate: GateSummary;
+  brand: BrandSummary;
+  map: MapSummary;
+  pages: PageSummary[];
+  siteProbes: SiteProbes;
+  wallMs: number;
+}
+
+/** Derives tags, the AX report and totals from the raw parts, so builds and enrichment share one path. */
+export function assembleModel(parts: ModelParts): FactoryModel {
+  const pages = parts.pages.map((page) => ({ ...page, tags: tagPage({ ...page, tags: [] }) }));
+  return {
+    schema: 'webacan.factory.v2',
+    domain: parts.domain,
+    source: parts.source,
+    builtAt: parts.builtAt,
+    cacheStatus: parts.cacheStatus,
+    gate: parts.gate,
+    brand: parts.brand,
+    map: parts.map,
+    pages,
+    siteProbes: parts.siteProbes,
+    ax: computeAxReport(pages, parts.siteProbes),
+    totals: summarizeTotals({ map: parts.map, brand: parts.brand, pages, wallMs: parts.wallMs }),
+  };
+}
+
+async function scrapePage(url: string, kind: 'home' | 'sample', run: Run): Promise<PageSummary> {
+  const probing = run.probes.probePage(url, run.probeOptions).then((probe) => {
+    run.emit({ type: 'page_probe', url, probe });
+    return probe;
+  });
+  const [result, probe] = await Promise.all([run.api.callScrape(url), probing]);
+  const draft: PageSummary = { ...summarizePage(result, url, kind), probe };
+  const page: PageSummary = { ...draft, tags: tagPage(draft) };
+  run.emit({ type: 'page_scrape', page });
+  return page;
+}
+
+/**
+ * Builds one factory. Credits per fresh domain: 1 map + 10 brand + 1 per scraped page (home + SAMPLE_PAGES).
+ * Events are emitted as each step settles. The caller decides whether the build is accepted and emits `complete`.
+ */
+export async function buildFactory(
+  domain: string,
+  source: 'preset' | 'live',
+  deps: BuildDeps = {}
+): Promise<FactoryModel> {
+  const started = performance.now();
+  const run: Run = {
+    api: { ...liveApi, ...deps.api },
+    probes: { ...liveProbes, ...deps.probes },
+    probeOptions: { lookup: deps.lookup },
+    emit: (event) => deps.onEvent?.(event),
   };
 
-  return {
-    schema: 'webacan.factory.v1',
+  const gate = deps.gate ?? (await resolveGate(domain, deps.lookup));
+  run.emit({ type: 'gate', gate });
+
+  const siteProbing = run.probes.probeSite(domain, run.probeOptions).then((siteProbes) => {
+    run.emit({ type: 'site_probes', siteProbes });
+    return siteProbes;
+  });
+  const mapping = run.api.callMap(domain, MAP_LINKS).then((result) => {
+    const mapped = summarizeMap(result);
+    run.emit({ type: 'map', map: mapped.summary });
+    return mapped;
+  });
+  const branding = run.api.callBrand(domain).then((result) => {
+    const brand = summarizeBrand(result);
+    run.emit({ type: 'brand', brand });
+    return brand;
+  });
+  const homing = scrapePage(`https://${domain}/`, 'home', run);
+
+  const mapped = await mapping;
+  const samples = pickSamplePages(domain, mapped.urls, mapped.summary.sectors, SAMPLE_PAGES);
+  const sampling = Promise.all(samples.map((url) => scrapePage(url, 'sample', run)));
+  const [siteProbes, brand, home, sampled] = await Promise.all([siteProbing, branding, homing, sampling]);
+
+  return assembleModel({
     domain,
     source,
     builtAt: new Date().toISOString(),
     cacheStatus: source === 'preset' ? 'PRESET' : 'MISS',
     gate,
     brand,
-    map,
+    map: mapped.summary,
+    pages: [home, ...sampled],
+    siteProbes,
+    wallMs: Math.round(performance.now() - started),
+  });
+}
+
+/** Re-runs the free probes on an existing model. Makes no Context.dev calls and spends no credits. */
+export async function enrichModel(
+  model: FactoryModel,
+  deps: { probes?: Partial<ProbeApi>; lookup?: LookupFn } = {}
+): Promise<FactoryModel> {
+  const probes: ProbeApi = { ...liveProbes, ...deps.probes };
+  const probeOptions: ProbeOptions = { lookup: deps.lookup };
+  const [siteProbes, pages] = await Promise.all([
+    probes.probeSite(model.domain, probeOptions),
+    Promise.all(
+      model.pages.map(async (page) => ({ ...page, probe: await probes.probePage(page.url, probeOptions) }))
+    ),
+  ]);
+  return assembleModel({
+    domain: model.domain,
+    source: model.source,
+    builtAt: model.builtAt,
+    cacheStatus: model.cacheStatus,
+    gate: model.gate,
+    brand: model.brand,
+    map: model.map,
     pages,
-    totals,
-  };
+    siteProbes,
+    wallMs: model.totals.wallMs,
+  });
 }

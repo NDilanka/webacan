@@ -1,118 +1,267 @@
+import { DISCLOSURE, ogFacts, type OgFacts } from './og-card';
+import { DEFAULT_VIEW, drawScene, type Finish } from './render';
+import { buildScene, medianContentShare, sourceFromModel, type Scene } from './scene';
 import type { FactoryModel } from './types';
 
 export const CARD_WIDTH = 1600;
 export const CARD_HEIGHT = 900;
 
 const INK = '#000000';
-const DEFAULT_ACCENT = '#2563EB';
+const MUTED = '#4B5563';
+const RULE = '#D1D5DB';
+const MAP_SCALE = 2;
+const MONO = 'ui-monospace, Menlo, Consolas, monospace';
+
+interface Fonts {
+  sans: string;
+  digits: string;
+}
+
+interface Fit {
+  weight: string;
+  family: string;
+  start: number;
+  floor: number;
+  maxWidth: number;
+}
+
+interface Stat {
+  label: string;
+  value: string;
+  detail?: string;
+}
 
 function cssFamily(name: string, fallback: string): string {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return value || fallback;
 }
 
-function validHex(value: string | null): string {
-  return value && /^#[0-9a-f]{6}$/i.test(value) ? value : DEFAULT_ACCENT;
+function fonts(): Fonts {
+  const sans = cssFamily('--font-rethink', 'system-ui, sans-serif');
+  return { sans, digits: cssFamily('--font-doto', sans) };
 }
 
-function percent(value: number | null): string {
-  return value === null ? 'n/a' : `${Math.round(value * 100)}%`;
+/** Waits for the brand faces, so card text does not fall back to a system font when exported. */
+async function loadFonts(): Promise<void> {
+  const f = fonts();
+  await Promise.allSettled([document.fonts.load(`600 40px ${f.sans}`), document.fonts.load(`72px ${f.digits}`)]);
+}
+
+function contextOf(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('This browser cannot draw the card.');
+  return ctx;
 }
 
 function count(value: number): string {
   return value.toLocaleString('en-US');
 }
 
-function ms(value: number): string {
-  return value >= 1000 ? `${(value / 1000).toFixed(1)} s` : `${Math.round(value)} ms`;
+function write(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, font: string, color: string, align: CanvasTextAlign = 'left'): void {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
 }
 
-function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: string, start: number, family: string, maxWidth: number): void {
-  let size = start;
-  do {
-    ctx.font = `${weight} ${size}px ${family}`;
-    size -= 4;
-  } while (ctx.measureText(text).width > maxWidth && size > 32);
+/** Writes text at the largest size from start down to floor that fits maxWidth. */
+function fitWrite(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, fit: Fit, color: string, align: CanvasTextAlign = 'left'): void {
+  const font = (size: number) => `${fit.weight} ${size}px ${fit.family}`;
+  let size = fit.start;
+  ctx.font = font(size);
+  while (ctx.measureText(value).width > fit.maxWidth && size > fit.floor) {
+    size -= 2;
+    ctx.font = font(size);
+  }
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.fillText(value, x, y);
 }
 
-/** Draws the share card from real telemetry only. Every number comes from the factory model. */
-export function renderFactoryCard(model: FactoryModel, shareUrl: string): HTMLCanvasElement {
-  const canvas = document.createElement('canvas');
-  canvas.width = CARD_WIDTH;
-  canvas.height = CARD_HEIGHT;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('This browser cannot draw the card.');
+/** Draws the live factory map at high resolution into a rectangle of the card. */
+function drawMap(ctx: CanvasRenderingContext2D, scene: Scene, accent: string, finish: Finish, x: number, y: number, w: number, h: number): void {
+  const layer = document.createElement('canvas');
+  layer.width = Math.round(w * MAP_SCALE);
+  layer.height = Math.round(h * MAP_SCALE);
+  const layerCtx = contextOf(layer);
+  layerCtx.setTransform(MAP_SCALE, 0, 0, MAP_SCALE, 0, 0);
+  drawScene(layerCtx, scene, {
+    width: w,
+    height: h,
+    view: DEFAULT_VIEW,
+    camera: '76',
+    finish,
+    accent,
+    selectedId: null,
+    labels: true,
+    running: false,
+    time: 0,
+    speed: 1,
+  });
+  ctx.drawImage(layer, x, y, w, h);
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, w, h);
+}
 
-  const sans = cssFamily('--font-rethink', 'system-ui, sans-serif');
-  const digits = cssFamily('--font-doto', sans);
-  const mono = 'ui-monospace, Menlo, Consolas, monospace';
-  const accent = validHex(model.brand.accent);
-  const totals = model.totals;
-  const tokens = model.pages.filter((p) => p.ok).reduce((sum, p) => sum + p.markdownTokensEst, 0);
+function statCell(ctx: CanvasRenderingContext2D, f: Fonts, stat: Stat, x: number, y: number, w: number, h: number): void {
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, w, h);
+  write(ctx, stat.label, x + 22, y + 36, `600 16px ${MONO}`, MUTED);
+  fitWrite(ctx, stat.value, x + 22, y + h - (stat.detail ? 44 : 22), { weight: '400', family: f.digits, start: 72, floor: 40, maxWidth: w - 44 }, INK);
+  if (stat.detail) {
+    fitWrite(ctx, stat.detail, x + 22, y + h - 20, { weight: '400', family: MONO, start: 15, floor: 12, maxWidth: w - 44 }, MUTED);
+  }
+}
 
+function footer(ctx: CanvasRenderingContext2D, f: Fonts, shareUrl: string): void {
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(60, 796);
+  ctx.lineTo(CARD_WIDTH - 60, 796);
+  ctx.stroke();
+  fitWrite(ctx, shareUrl, 60, 842, { weight: '400', family: MONO, start: 22, floor: 14, maxWidth: 900 }, INK);
+  fitWrite(ctx, DISCLOSURE, CARD_WIDTH - 60, 842, { weight: '600', family: f.sans, start: 28, floor: 18, maxWidth: 560 }, INK, 'right');
+}
+
+function frame(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
   ctx.strokeStyle = INK;
   ctx.lineWidth = 4;
   ctx.strokeRect(24, 24, CARD_WIDTH - 48, CARD_HEIGHT - 48);
+}
 
-  ctx.fillStyle = INK;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  ctx.font = `28px ${mono}`;
-  ctx.fillText('WEBACAN · FACTORIO MAP OF THE LIVE INTERNET', 80, 110);
+function snapshotLine(model: FactoryModel): string {
+  const built = new Date(model.builtAt);
+  const day = Number.isNaN(built.getTime()) ? 'unknown date' : built.toISOString().slice(0, 10);
+  return `Snapshot ${day} · ${model.source === 'preset' ? 'recorded preset' : 'live build'}`;
+}
 
-  fitFont(ctx, model.domain, '600', 128, sans, CARD_WIDTH - 160);
-  ctx.fillText(model.domain, 80, 258);
-  ctx.fillStyle = accent;
-  ctx.fillRect(80, 284, 320, 14);
+/** The single-site Factory Card: the live map on the left, the numbers from the stored model on the right. */
+export function renderFactoryCard(model: FactoryModel, shareUrl: string): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  const ctx = contextOf(canvas);
+  const f = fonts();
+  const facts: OgFacts = ogFacts(model);
+  const totals = model.totals;
+  const median = medianContentShare(model.pages);
 
-  const stats: Array<[string, string]> = [
-    ['URLs discovered', count(totals.urlsDiscovered)],
-    ['Pages to Markdown', `${totals.pagesOk}/${totals.pagesTotal}`],
-    ['Markdown tokens (est.)', count(tokens)],
-    ['Markdown vs HTML size', percent(totals.compressionRatio)],
-    ['Wall time', ms(totals.wallMs)],
-    ['Context.dev credits used', count(totals.creditsConsumed)],
+  frame(ctx);
+  write(ctx, 'WEBACAN · AGENT FACTORY MAP', 60, 84, `600 24px ${MONO}`, INK);
+  drawMap(ctx, buildScene(sourceFromModel(model)), facts.accent, 'paper', 60, 130, 880, 600);
+  write(ctx, snapshotLine(model), 60, 764, `18px ${MONO}`, MUTED);
+
+  const right = 990;
+  fitWrite(ctx, model.domain, right, 196, { weight: '600', family: f.sans, start: 96, floor: 40, maxWidth: 550 }, INK);
+  ctx.fillStyle = facts.accent;
+  ctx.fillRect(right, 216, 200, 12);
+
+  write(ctx, 'AX GRADE', right, 268, `600 16px ${MONO}`, MUTED);
+  write(ctx, model.ax.grade, right, 380, `600 120px ${f.sans}`, INK);
+  const score = String(model.ax.score);
+  write(ctx, score, right + 120, 380, `96px ${f.digits}`, INK);
+  const scoreWidth = ctx.measureText(score).width;
+  write(ctx, '/ 100', right + 120 + scoreWidth + 12, 380, `22px ${MONO}`, MUTED);
+
+  const stats: Stat[] = [
+    {
+      label: 'Home page share',
+      value: facts.home?.share ?? 'n/a',
+      detail: facts.home ? `${count(facts.home.markdownChars)} of ${count(facts.home.htmlChars)} chars` : 'no home page read',
+    },
+    { label: 'Median page share', value: facts.median, detail: `across ${median.n} pages` },
+    { label: 'URLs mapped (cap 100)', value: count(totals.urlsDiscovered), detail: `${model.map.sectors.length} sectors` },
+    { label: 'Pages read', value: `${totals.pagesOk}/${totals.pagesTotal}`, detail: `${count(totals.creditsConsumed)} Context.dev credits` },
   ];
-  const gap = 40;
-  const cellW = (CARD_WIDTH - 160 - gap * 2) / 3;
-  const cellH = 180;
-  stats.forEach(([label, value], i) => {
-    const x = 80 + (i % 3) * (cellW + gap);
-    const y = 340 + Math.floor(i / 3) * (cellH + gap);
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(x, y, cellW, cellH);
-    ctx.fillStyle = INK;
-    ctx.font = `22px ${mono}`;
-    ctx.fillText(label.toUpperCase(), x + 28, y + 50);
-    fitFont(ctx, value, '400', 92, digits, cellW - 56);
-    ctx.fillText(value, x + 28, y + 150);
-  });
+  stats.forEach((stat, i) => statCell(ctx, f, stat, right + (i % 2) * 285, 410 + Math.floor(i / 2) * 160, 265, 140));
 
-  ctx.font = `22px ${mono}`;
-  ctx.fillText(`Live telemetry from Context.dev responses · cache ${model.cacheStatus} · built ${model.builtAt}`, 80, 800);
-  ctx.font = `26px ${mono}`;
-  ctx.fillText(shareUrl, 80, 850);
-  ctx.textAlign = 'right';
-  ctx.font = `600 32px ${sans}`;
-  ctx.fillText('Powered by Context.dev', CARD_WIDTH - 80, 850);
-
+  footer(ctx, f, shareUrl);
   return canvas;
 }
 
-export async function downloadFactoryCard(model: FactoryModel, shareUrl: string): Promise<void> {
-  const sans = cssFamily('--font-rethink', 'system-ui, sans-serif');
-  const digits = cssFamily('--font-doto', sans);
-  await Promise.allSettled([document.fonts.load(`600 40px ${sans}`), document.fonts.load(`92px ${digits}`)]);
-  const canvas = renderFactoryCard(model, shareUrl);
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw new Error('The card could not be exported.');
+function versusSide(ctx: CanvasRenderingContext2D, f: Fonts, model: FactoryModel, x: number): void {
+  const facts = ogFacts(model);
+  const width = 700;
+
+  fitWrite(ctx, model.domain, x, 150, { weight: '600', family: f.sans, start: 64, floor: 36, maxWidth: width }, INK);
+  ctx.fillStyle = facts.accent;
+  ctx.fillRect(x, 170, 160, 10);
+
+  write(ctx, 'AX GRADE', x, 226, `600 16px ${MONO}`, MUTED);
+  write(ctx, facts.grade, x, 290, `600 56px ${f.sans}`, INK);
+  write(ctx, String(facts.score), x + 70, 290, `56px ${f.digits}`, INK);
+  const scoreWidth = ctx.measureText(String(facts.score)).width;
+  write(ctx, '/ 100', x + 70 + scoreWidth + 12, 290, `18px ${MONO}`, MUTED);
+
+  drawMap(ctx, buildScene(sourceFromModel(model)), facts.accent, 'paper', x, 320, width, 300);
+
+  const stats: Stat[] = [
+    { label: 'Home page share', value: facts.home?.share ?? 'n/a' },
+    { label: 'Median page share', value: `${facts.median}` },
+    { label: 'URLs mapped (cap 100)', value: count(model.totals.urlsDiscovered) },
+  ];
+  stats.forEach((stat, i) => statCell(ctx, f, stat, x + i * 240, 650, 220, 120));
+}
+
+/** The two-site Versus card: both maps and their headline numbers, side by side. */
+export function renderVersusCard(first: FactoryModel, second: FactoryModel, shareUrl: string): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  const ctx = contextOf(canvas);
+  const f = fonts();
+
+  frame(ctx);
+  write(ctx, 'WEBACAN · VERSUS', 60, 84, `600 24px ${MONO}`, INK);
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(CARD_WIDTH / 2, 120);
+  ctx.lineTo(CARD_WIDTH / 2, 770);
+  ctx.stroke();
+  versusSide(ctx, f, first, 60);
+  versusSide(ctx, f, second, CARD_WIDTH / 2 + 40);
+
+  footer(ctx, f, shareUrl);
+  return canvas;
+}
+
+function canvasPng(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The card could not be exported.'))), 'image/png');
+  });
+}
+
+/** Renders the single-site card as a PNG once the brand fonts are ready. */
+export async function factoryCardPng(model: FactoryModel, shareUrl: string): Promise<Blob> {
+  await loadFonts();
+  return canvasPng(renderFactoryCard(model, shareUrl));
+}
+
+/** Renders the Versus card as a PNG once the brand fonts are ready. */
+export async function versusCardPng(first: FactoryModel, second: FactoryModel, shareUrl: string): Promise<Blob> {
+  await loadFonts();
+  return canvasPng(renderVersusCard(first, second, shareUrl));
+}
+
+export function saveBlob(blob: Blob, name: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `webacan-${model.domain}.png`;
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function downloadFactoryCard(model: FactoryModel, shareUrl: string): Promise<void> {
+  saveBlob(await factoryCardPng(model, shareUrl), `webacan-${model.domain}.png`);
+}
+
+export async function downloadVersusCard(first: FactoryModel, second: FactoryModel, shareUrl: string): Promise<void> {
+  saveBlob(await versusCardPng(first, second, shareUrl), `webacan-versus-${first.domain}-${second.domain}.png`);
 }

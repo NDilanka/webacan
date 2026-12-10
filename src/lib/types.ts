@@ -47,6 +47,21 @@ export interface MapSummary {
   call: CallMeta;
 }
 
+/** Result of a plain server-side GET. Spends zero Context.dev credits. */
+export interface PageProbe {
+  rawStatus: number | null;
+  rawBytes: number | null;
+  rawVisibleChars: number | null;
+  rawBlocked: boolean;
+  rawLatencyMs: number;
+  rawError: string | null;
+  markdownNegotiated: boolean;
+  markdownContentType: string | null;
+  markdownNegotiatedBytes: number | null;
+}
+
+export type PageTag = 'text-heavy' | 'served-as-markdown' | 'raw-blocked' | 'timeout';
+
 export interface PageSummary {
   url: string;
   kind: 'home' | 'sample';
@@ -60,6 +75,8 @@ export interface PageSummary {
   jsonLdBlocks: number;
   headingCount: number;
   call: CallMeta;
+  probe?: PageProbe;
+  tags: PageTag[];
 }
 
 export interface GateSummary {
@@ -67,6 +84,44 @@ export interface GateSummary {
   addresses: string[];
   error: string | null;
   latencyMs: number;
+}
+
+export interface LlmsTxtProbe {
+  ok: boolean;
+  status: number | null;
+  url: string;
+  linkCount: number;
+  chars: number;
+}
+
+export interface RobotsTxtProbe {
+  ok: boolean;
+  status: number | null;
+  blocksAiBots: boolean;
+}
+
+export interface SiteProbes {
+  llmsTxt: LlmsTxtProbe;
+  robotsTxt: RobotsTxtProbe;
+}
+
+export interface AxCheck {
+  id: string;
+  label: string;
+  pass: boolean;
+  detail: string;
+  points: number;
+  maxPoints: number;
+}
+
+export type AxGrade = 'A' | 'B' | 'C' | 'D' | 'F';
+
+export interface AxReport {
+  grade: AxGrade;
+  score: number;
+  sampleSize: number;
+  headline: string;
+  checks: AxCheck[];
 }
 
 export interface FactoryTotals {
@@ -80,10 +135,13 @@ export interface FactoryTotals {
   htmlChars: number;
   markdownChars: number;
   compressionRatio: number | null;
+  medianCompressionRatio: number | null;
+  partialFailure: boolean;
+  failureReasons: string[];
 }
 
 export interface FactoryModel {
-  schema: 'webacan.factory.v1';
+  schema: 'webacan.factory.v2';
   domain: string;
   source: 'preset' | 'live';
   builtAt: string;
@@ -92,11 +150,38 @@ export interface FactoryModel {
   brand: BrandSummary;
   map: MapSummary;
   pages: PageSummary[];
+  siteProbes: SiteProbes;
+  ax: AxReport;
   totals: FactoryTotals;
 }
+
+/** Events emitted while a build assembles, in the order they settle. */
+export type StreamEvent =
+  | { type: 'gate'; gate: GateSummary }
+  | { type: 'site_probes'; siteProbes: SiteProbes }
+  | { type: 'map'; map: MapSummary }
+  | { type: 'brand'; brand: BrandSummary }
+  | { type: 'page_probe'; url: string; probe: PageProbe }
+  | { type: 'page_scrape'; page: PageSummary }
+  | { type: 'complete'; model: FactoryModel }
+  | { type: 'error'; message: string };
 
 export interface PresetFile {
   generatedAt: string;
   order: string[];
   models: Record<string, FactoryModel>;
+}
+
+export interface GalleryEntry {
+  domain: string;
+  source: 'preset' | 'live';
+  grade: AxGrade;
+  score: number;
+  medianRatio: number | null;
+  headline: string;
+  accent: string | null;
+  builtAt: string;
+  speaksMarkdown: boolean;
+  hasLlmsTxt: boolean;
+  blocksRawCurl: boolean;
 }

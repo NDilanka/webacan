@@ -1,67 +1,77 @@
 {
-  "generatedAt": "2026-12-10T18:53:11.539Z",
+  "generatedAt": "2026-12-10T23:29:55.724Z",
   "order": [
-    "stripe.com",
+    "posthog.com",
     "linear.app",
+    "g2.com",
+    "stripe.com",
     "anthropic.com",
     "vercel.com",
     "context.dev",
     "github.com"
   ],
   "models": {
-    "stripe.com": {
-      "schema": "webacan.factory.v1",
-      "domain": "stripe.com",
+    "posthog.com": {
+      "schema": "webacan.factory.v2",
+      "domain": "posthog.com",
       "source": "preset",
-      "builtAt": "2026-12-10T18:52:48.949Z",
+      "builtAt": "2026-12-10T20:54:28.991Z",
       "cacheStatus": "PRESET",
       "gate": {
         "ok": true,
         "addresses": [
-          "198.202.176.161",
-          "198.137.150.161"
+          "216.150.1.1"
         ],
         "error": null,
-        "latencyMs": 115
+        "latencyMs": 41
       },
       "brand": {
         "ok": true,
         "error": null,
-        "title": "Stripe",
-        "slogan": "Financial infrastructure to grow your revenue.",
-        "description": "Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models, manage money movement, and create card-issuing programs. Its offerings also include fraud prevention, ...",
-        "accent": "#533AFD",
+        "title": "PostHog",
+        "slogan": "Make your product self-driving.",
+        "description": "PostHog provides a platform that brings product and company data together so teams can understand and improve their products. It collects and connects analytics, session replays, errors, logs, and other business data, with tools including product analytics, feature flags, experiments, surveys, a data warehouse, and ...",
+        "accent": "#F07C0D",
         "colors": [
           {
-            "hex": "#533AFD",
-            "name": "Meteor Shower",
+            "hex": "#E5E7E0",
+            "name": "Maritime White",
             "source": "site"
           },
           {
-            "hex": "#A494FC",
-            "name": "Cobalite",
+            "hex": "#F07C0D",
+            "name": "Supernatural Saffron",
             "source": "logo"
           },
           {
-            "hex": "#040404",
-            "name": "Armor Wash",
+            "hex": "#161415",
+            "name": "Matt Black",
+            "source": "logo"
+          },
+          {
+            "hex": "#7C7C7C",
+            "name": "Namara Grey",
+            "source": "logo"
+          },
+          {
+            "hex": "#CACACA",
+            "name": "Leadbelcher",
             "source": "logo"
           }
         ],
-        "logoUrl": "https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg",
+        "logoUrl": "https://media.brand.dev/bded3046-4d3c-4d87-af51-b15357254fdb.svg",
         "industries": [
-          "Finance",
           "Technology"
         ],
-        "employeesRange": "5001 to 10000",
+        "employeesRange": "51 to 200",
         "primaryLanguage": "english",
         "call": {
           "endpoint": "POST /v1/brand/retrieve",
           "httpStatus": 200,
-          "latencyMs": 1052,
+          "latencyMs": 1622,
           "creditsConsumed": 10,
-          "creditsRemaining": 99572,
-          "requestId": "0b0e58a0-7f8a-42c6-957c-cdb835a76031",
+          "creditsRemaining": null,
+          "requestId": "fc895e9b-3512-4842-bbe1-766a4a97353b",
           "cacheStatus": "hit"
         }
       },
@@ -71,197 +81,266 @@
         "urlCount": 100,
         "sectors": [
           {
-            "name": "/legal",
-            "count": 95,
+            "name": "/teams",
+            "count": 57,
             "sample": {
-              "url": "https://stripe.com/legal",
-              "title": "Legal"
+              "url": "https://posthog.com/teams/analytics",
+              "title": "Analytics Team - PostHog"
             }
           },
           {
-            "name": "/atlas",
-            "count": 1,
+            "name": "/components",
+            "count": 43,
             "sample": {
-              "url": "https://stripe.com/atlas/legal",
-              "title": "Stripe Atlas Terms of Service"
-            }
-          },
-          {
-            "name": "/climate",
-            "count": 1,
-            "sample": {
-              "url": "https://stripe.com/climate/legal",
-              "title": "Stripe Services Agreement—Service Terms"
-            }
-          },
-          {
-            "name": "/connect",
-            "count": 1,
-            "sample": {
-              "url": "https://stripe.com/connect/legal",
-              "title": "Stripe Services Agreement—Service Terms"
-            }
-          },
-          {
-            "name": "/connect-account",
-            "count": 1,
-            "sample": {
-              "url": "https://stripe.com/connect-account/legal",
-              "title": "Stripe Connected Account Agreement"
-            }
-          },
-          {
-            "name": "/ssa",
-            "count": 1,
-            "sample": {
-              "url": "https://stripe.com/ssa",
-              "title": "Stripe Services Agreement—General Terms"
+              "url": "https://posthog.com/components/ui",
+              "title": "UI library - PostHog"
             }
           }
         ],
         "sample": [
           {
-            "url": "https://stripe.com/legal",
-            "title": "Legal"
+            "url": "https://posthog.com/teams/analytics",
+            "title": "Analytics Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/ssa",
-            "title": "Stripe Services Agreement—General Terms"
+            "url": "https://posthog.com/teams/customer-success-na-west",
+            "title": "Customer Success NA West Team - PostHog"
           },
           {
-            "url": "https://stripe.com/ssa",
-            "title": "Stripe Services Agreement—General Terms"
+            "url": "https://posthog.com/teams/mobile-app",
+            "title": "Mobile App Team - PostHog"
           },
           {
-            "url": "https://stripe.com/climate/legal",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://posthog.com/teams/self-driving",
+            "title": "Self-Driving Team - PostHog"
           },
           {
-            "url": "https://stripe.com/connect/legal",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://posthog.com/teams/graphics",
+            "title": "Graphics Team - PostHog"
           },
           {
-            "url": "https://stripe.com/connect-account/legal",
-            "title": "Stripe Connected Account Agreement"
+            "url": "https://posthog.com/teams/surfaces",
+            "title": "Surfaces Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/connect",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://posthog.com/teams/people",
+            "title": "People & Ops Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/connect-account",
-            "title": "Stripe Connected Account Agreement"
+            "url": "https://posthog.com/teams/apm",
+            "title": "APM Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/vault-and-forward",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://posthog.com/teams/dashboards-and-charts",
+            "title": "Dashboards and Charts Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/data-pipeline",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://posthog.com/teams/wizard-and-docs",
+            "title": "Wizard & Docs Team - PostHog"
           },
           {
-            "url": "https://stripe.com/atlas/legal",
-            "title": "Stripe Atlas Terms of Service"
+            "url": "https://posthog.com/teams/forward-deployed-engineering",
+            "title": "Forward Deployed Engineering Team - PostHog"
           },
           {
-            "url": "https://stripe.com/legal/bank-accounts-for-platforms",
-            "title": "Stripe Treasury for Platforms: Bank Accounts - Platform"
+            "url": "https://posthog.com/teams/experiments",
+            "title": "Experiments Team - PostHog"
           }
         ],
         "call": {
           "endpoint": "GET /v1/web/urls",
           "httpStatus": 200,
-          "latencyMs": 2555,
+          "latencyMs": 2079,
           "creditsConsumed": 1,
-          "creditsRemaining": 99581,
-          "requestId": "4374477a-fa0e-4a1f-98f6-90469ed6b82e",
+          "creditsRemaining": null,
+          "requestId": "d148cc11-3593-4510-8ad0-f9e7f928d2ba",
           "cacheStatus": null
         }
       },
       "pages": [
         {
-          "url": "https://stripe.com/",
+          "url": "https://posthog.com/",
           "kind": "home",
           "ok": true,
           "error": null,
-          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
-          "htmlChars": 766319,
-          "markdownChars": 22419,
-          "markdownTokensEst": 5605,
-          "compressionRatio": 0.0293,
-          "jsonLdBlocks": 1,
-          "headingCount": 55,
+          "title": "PostHog – Your product’s context layer",
+          "htmlChars": 1842342,
+          "markdownChars": 12806,
+          "markdownTokensEst": 3202,
+          "compressionRatio": 0.007,
+          "jsonLdBlocks": 2,
+          "headingCount": 18,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 1216,
+            "latencyMs": 1812,
             "creditsConsumed": 1,
-            "creditsRemaining": 99581,
-            "requestId": "d25b4f07-75e8-4c2e-9129-ba3175e8f38d",
+            "creditsRemaining": null,
+            "requestId": "720906d4-2c1a-497b-925c-84ff5cb9ee39",
             "cacheStatus": "hit"
+          },
+          "tags": [],
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 1843525,
+            "rawVisibleChars": 7355,
+            "rawBlocked": false,
+            "rawLatencyMs": 4644,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 1843525
           }
         },
         {
-          "url": "https://stripe.com/legal",
+          "url": "https://posthog.com/teams/analytics",
           "kind": "sample",
           "ok": true,
           "error": null,
-          "title": "Legal",
-          "htmlChars": 155633,
-          "markdownChars": 9535,
-          "markdownTokensEst": 2384,
-          "compressionRatio": 0.0613,
+          "title": "Analytics Team - PostHog",
+          "htmlChars": 1546878,
+          "markdownChars": 27419,
+          "markdownTokensEst": 6855,
+          "compressionRatio": 0.0177,
           "jsonLdBlocks": 0,
-          "headingCount": 1,
+          "headingCount": 28,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 3836,
+            "latencyMs": 594,
             "creditsConsumed": 1,
-            "creditsRemaining": 99569,
-            "requestId": "04ecebd4-6fc8-4490-9d15-aa71f9dd3e36",
-            "cacheStatus": "miss"
+            "creditsRemaining": null,
+            "requestId": "d1ed730b-98be-4a3e-923a-750963a03c00",
+            "cacheStatus": "hit"
+          },
+          "tags": [],
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 1542201,
+            "rawVisibleChars": 18972,
+            "rawBlocked": false,
+            "rawLatencyMs": 4275,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 1542201
           }
         },
         {
-          "url": "https://stripe.com/atlas/legal",
+          "url": "https://posthog.com/components/ui",
           "kind": "sample",
           "ok": true,
           "error": null,
-          "title": "Stripe Services Agreement—Service Terms",
-          "htmlChars": 907941,
-          "markdownChars": 666002,
-          "markdownTokensEst": 166501,
-          "compressionRatio": 0.7335,
+          "title": "UI library - PostHog",
+          "htmlChars": 1517553,
+          "markdownChars": 9487,
+          "markdownTokensEst": 2372,
+          "compressionRatio": 0.0063,
           "jsonLdBlocks": 0,
-          "headingCount": 413,
+          "headingCount": 14,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 2287,
+            "latencyMs": 716,
             "creditsConsumed": 1,
-            "creditsRemaining": 99569,
-            "requestId": "b2ec2c45-cd6b-4b43-b3b4-ade6887fb731",
-            "cacheStatus": "miss"
+            "creditsRemaining": null,
+            "requestId": "2687f385-d759-43da-937a-0e87d9c22b99",
+            "cacheStatus": "hit"
+          },
+          "tags": [],
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 1517569,
+            "rawVisibleChars": 5194,
+            "rawBlocked": false,
+            "rawLatencyMs": 4577,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 1517569
           }
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://posthog.com/llms.txt",
+          "linkCount": 267,
+          "chars": 32757
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "C",
+        "score": 61,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 0.7% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 0.7% of HTML size at the median page.",
+            "points": 1,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": false,
+            "detail": "0 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 267 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 14,
-        "creditsRemaining": 99569,
-        "wallMs": 6855,
+        "creditsRemaining": null,
+        "wallMs": 5068,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
-        "htmlChars": 1829893,
-        "markdownChars": 697956,
-        "compressionRatio": 0.3814
+        "htmlChars": 4906773,
+        "markdownChars": 49712,
+        "compressionRatio": 0.0101,
+        "medianCompressionRatio": 0.007,
+        "partialFailure": false,
+        "failureReasons": []
       }
     },
     "linear.app": {
-      "schema": "webacan.factory.v1",
+      "schema": "webacan.factory.v2",
       "domain": "linear.app",
       "source": "preset",
       "builtAt": "2026-12-10T18:52:54.335Z",
@@ -320,7 +399,7 @@
           "httpStatus": 200,
           "latencyMs": 344,
           "creditsConsumed": 10,
-          "creditsRemaining": 99558,
+          "creditsRemaining": null,
           "requestId": "0e6624e7-e784-4f3d-909f-a726442b2cb4",
           "cacheStatus": "hit"
         }
@@ -434,7 +513,7 @@
           "httpStatus": 200,
           "latencyMs": 713,
           "creditsConsumed": 1,
-          "creditsRemaining": 99567,
+          "creditsRemaining": null,
           "requestId": "d402517f-14cb-476b-868d-e5a3ff5fc389",
           "cacheStatus": null
         }
@@ -457,10 +536,25 @@
             "httpStatus": 200,
             "latencyMs": 546,
             "creditsConsumed": 1,
-            "creditsRemaining": 99567,
+            "creditsRemaining": null,
             "requestId": "fce15db5-b516-4c55-a86b-850825e9f24b",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 775860,
+            "rawVisibleChars": 4724,
+            "rawBlocked": false,
+            "rawLatencyMs": 879,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 3052
+          },
+          "tags": [
+            "served-as-markdown",
+            "text-heavy"
+          ]
         },
         {
           "url": "https://linear.app/now",
@@ -479,10 +573,24 @@
             "httpStatus": 200,
             "latencyMs": 535,
             "creditsConsumed": 1,
-            "creditsRemaining": 99555,
+            "creditsRemaining": null,
             "requestId": "85c83d35-78d3-44ee-9cea-4be659d4d482",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 805589,
+            "rawVisibleChars": 6831,
+            "rawBlocked": false,
+            "rawLatencyMs": 2322,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 7746
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         },
         {
           "url": "https://linear.app/releases/2020-12",
@@ -501,27 +609,788 @@
             "httpStatus": 200,
             "latencyMs": 3854,
             "creditsConsumed": 1,
-            "creditsRemaining": 99555,
+            "creditsRemaining": null,
             "requestId": "83a8c225-f29b-48b5-b388-033588390067",
             "cacheStatus": "miss"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 435105,
+            "rawVisibleChars": 4415,
+            "rawBlocked": false,
+            "rawLatencyMs": 2147,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 4413
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://linear.app/llms.txt",
+          "linkCount": 186,
+          "chars": 18209
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "B",
+        "score": 72,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 1.5% of HTML at the median; 3 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 1.5% of HTML size at the median page.",
+            "points": 2,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": true,
+            "detail": "3 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 186 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "2 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 10,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 14,
-        "creditsRemaining": 99555,
+        "creditsRemaining": null,
         "wallMs": 5379,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
         "htmlChars": 1246996,
         "markdownChars": 21147,
-        "compressionRatio": 0.017
+        "compressionRatio": 0.017,
+        "medianCompressionRatio": 0.0147,
+        "partialFailure": false,
+        "failureReasons": []
+      }
+    },
+    "g2.com": {
+      "schema": "webacan.factory.v2",
+      "domain": "g2.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T20:54:45.395Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "104.16.186.41",
+          "104.16.190.41",
+          "104.16.187.41",
+          "104.16.188.41",
+          "104.16.189.41"
+        ],
+        "error": null,
+        "latencyMs": 75
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "G2",
+        "slogan": "Where you go for software.",
+        "description": "G2 is a software and services marketplace that helps businesses find, compare, and choose products using millions of real user reviews. It organizes solutions across categories such as project management, CRM, accounting, marketing automation, and AI, and offers research tools and resources to support software decis...",
+        "accent": "#5746B2",
+        "colors": [
+          {
+            "hex": "#5746B2",
+            "name": "Swiss Plum",
+            "source": "site"
+          },
+          {
+            "hex": "#FC4E2F",
+            "name": "Flame Angelfish",
+            "source": "logo"
+          },
+          {
+            "hex": "#FCA494",
+            "name": "Peach Amber",
+            "source": "logo"
+          },
+          {
+            "hex": "#040404",
+            "name": "Armor Wash",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/009197d0-a92f-45a7-a5ca-dad83ad421a9.svg",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "501 to 1000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 334,
+          "creditsConsumed": 10,
+          "creditsRemaining": null,
+          "requestId": "c1c0250d-9058-4a4b-abcc-95312ec3451d",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/articles",
+            "count": 100,
+            "sample": {
+              "url": "https://www.g2.com/articles/project-management-for-software-teams",
+              "title": "9 Best Free Project Management Software For Software Teams in 2026"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://www.g2.com/articles/project-management-for-software-teams",
+            "title": "9 Best Free Project Management Software For Software Teams in 2026"
+          },
+          {
+            "url": "https://www.g2.com/articles/cloud-infrastructure",
+            "title": "What Is Cloud Infrastructure and How Does It Ease Cloud Computing?"
+          },
+          {
+            "url": "https://www.g2.com/articles/sd-wan",
+            "title": "What Is SD-WAN? Why It's the Future of Enterprise WAN"
+          },
+          {
+            "url": "https://www.g2.com/articles/five-free-rapid-application-development-tools",
+            "title": "Five Free Rapid Application Development Tools for your App"
+          },
+          {
+            "url": "https://www.g2.com/articles/free-drawing-software",
+            "title": "My Best Free Drawing Software Picks for Digital Artists in 2027"
+          },
+          {
+            "url": "https://www.g2.com/articles/best-home-design-construction-software",
+            "title": "I Evaluated the 8 Best Home Design Software (2027)"
+          },
+          {
+            "url": "https://www.g2.com/articles/3d-modeling-vs-cad-vs-bim",
+            "title": "3D Modeling vs. CAD vs. BIM: What's the Difference?"
+          },
+          {
+            "url": "https://www.g2.com/articles/unity-analytics",
+            "title": "7 Unity Analytics Tools to Track Your App in 2020"
+          },
+          {
+            "url": "https://www.g2.com/articles/inventory-management-software-free",
+            "title": "10 Best Free Inventory Management Software: My Picks (2027)"
+          },
+          {
+            "url": "https://www.g2.com/articles/free-bim-tools",
+            "title": "I Found the 10 Best Free BIM Tools for 2027"
+          },
+          {
+            "url": "https://www.g2.com/articles/best-free-plm-software",
+            "title": "I Found the 7 Best Free PLM Software for 2026"
+          },
+          {
+            "url": "https://www.g2.com/articles/what-is-cloud-integration",
+            "title": "What Is Cloud Integration? Why Join On-Prem and Cloud Apps"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 2132,
+          "creditsConsumed": 1,
+          "creditsRemaining": null,
+          "requestId": "67095304-3549-4be6-99df-b11b8f56d9b8",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://g2.com/",
+          "kind": "home",
+          "ok": false,
+          "error": "Context.dev did not respond within 15 s.",
+          "title": null,
+          "htmlChars": 0,
+          "markdownChars": 0,
+          "markdownTokensEst": 0,
+          "compressionRatio": null,
+          "jsonLdBlocks": 0,
+          "headingCount": 0,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": null,
+            "latencyMs": 15007,
+            "creditsConsumed": null,
+            "creditsRemaining": null,
+            "requestId": null,
+            "cacheStatus": null
+          },
+          "tags": [
+            "timeout",
+            "raw-blocked"
+          ],
+          "probe": {
+            "rawStatus": 403,
+            "rawBytes": 1880,
+            "rawVisibleChars": 50,
+            "rawBlocked": true,
+            "rawLatencyMs": 400,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html;charset=utf-8",
+            "markdownNegotiatedBytes": 1880
+          }
+        },
+        {
+          "url": "https://www.g2.com/articles/project-management-for-software-teams",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "9 Best Free Project Management Software For Software Teams in 2026",
+          "htmlChars": 426478,
+          "markdownChars": 75741,
+          "markdownTokensEst": 18935,
+          "compressionRatio": 0.1776,
+          "jsonLdBlocks": 0,
+          "headingCount": 97,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 603,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "95ea6d23-d669-4cd1-9b05-6ddc0c356698",
+            "cacheStatus": "hit"
+          },
+          "tags": [
+            "raw-blocked"
+          ],
+          "probe": {
+            "rawStatus": 403,
+            "rawBytes": 1880,
+            "rawVisibleChars": 50,
+            "rawBlocked": true,
+            "rawLatencyMs": 310,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html;charset=utf-8",
+            "markdownNegotiatedBytes": 1880
+          }
+        },
+        {
+          "url": "https://www.g2.com/articles/cloud-infrastructure",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "What Is Cloud Infrastructure and How Does It Ease Cloud Computing?",
+          "htmlChars": 369082,
+          "markdownChars": 31329,
+          "markdownTokensEst": 7832,
+          "compressionRatio": 0.0849,
+          "jsonLdBlocks": 0,
+          "headingCount": 53,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 480,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "e5c6da50-ff1f-46d4-8362-c2b7001ad1be",
+            "cacheStatus": "hit"
+          },
+          "tags": [
+            "raw-blocked"
+          ],
+          "probe": {
+            "rawStatus": 403,
+            "rawBytes": 1880,
+            "rawVisibleChars": 50,
+            "rawBlocked": true,
+            "rawLatencyMs": 355,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html;charset=utf-8",
+            "markdownNegotiatedBytes": 1880
+          }
+        }
+      ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://g2.com/llms.txt",
+          "linkCount": 12,
+          "chars": 4427
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "D",
+        "score": 41,
+        "sampleSize": 3,
+        "headline": "0 of 3 pages answer plain fetches; markdown is 13.1% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": false,
+            "detail": "0 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 0,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": true,
+            "detail": "Markdown is 13.1% of HTML size at the median page.",
+            "points": 16,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": false,
+            "detail": "0 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 12 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "2 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 10,
+            "maxPoints": 15
+          }
+        ]
+      },
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 13,
+        "creditsRemaining": null,
+        "wallMs": 15089,
+        "urlsDiscovered": 100,
+        "pagesOk": 2,
+        "pagesTotal": 3,
+        "htmlChars": 795560,
+        "markdownChars": 107070,
+        "compressionRatio": 0.1346,
+        "medianCompressionRatio": 0.1313,
+        "partialFailure": true,
+        "failureReasons": [
+          "home https://g2.com/: Context.dev did not respond within 15 s."
+        ]
+      }
+    },
+    "stripe.com": {
+      "schema": "webacan.factory.v2",
+      "domain": "stripe.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:52:48.949Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "198.202.176.161",
+          "198.137.150.161"
+        ],
+        "error": null,
+        "latencyMs": 115
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Stripe",
+        "slogan": "Financial infrastructure to grow your revenue.",
+        "description": "Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models, manage money movement, and create card-issuing programs. Its offerings also include fraud prevention, ...",
+        "accent": "#533AFD",
+        "colors": [
+          {
+            "hex": "#533AFD",
+            "name": "Meteor Shower",
+            "source": "site"
+          },
+          {
+            "hex": "#A494FC",
+            "name": "Cobalite",
+            "source": "logo"
+          },
+          {
+            "hex": "#040404",
+            "name": "Armor Wash",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg",
+        "industries": [
+          "Finance",
+          "Technology"
+        ],
+        "employeesRange": "5001 to 10000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 1052,
+          "creditsConsumed": 10,
+          "creditsRemaining": null,
+          "requestId": "0b0e58a0-7f8a-42c6-957c-cdb835a76031",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/legal",
+            "count": 95,
+            "sample": {
+              "url": "https://stripe.com/legal",
+              "title": "Legal"
+            }
+          },
+          {
+            "name": "/atlas",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/atlas/legal",
+              "title": "Stripe Atlas Terms of Service"
+            }
+          },
+          {
+            "name": "/climate",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/climate/legal",
+              "title": "Stripe Services Agreement—Service Terms"
+            }
+          },
+          {
+            "name": "/connect",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/connect/legal",
+              "title": "Stripe Services Agreement—Service Terms"
+            }
+          },
+          {
+            "name": "/connect-account",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/connect-account/legal",
+              "title": "Stripe Connected Account Agreement"
+            }
+          },
+          {
+            "name": "/ssa",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/ssa",
+              "title": "Stripe Services Agreement—General Terms"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://stripe.com/legal",
+            "title": "Legal"
+          },
+          {
+            "url": "https://stripe.com/legal/ssa",
+            "title": "Stripe Services Agreement—General Terms"
+          },
+          {
+            "url": "https://stripe.com/ssa",
+            "title": "Stripe Services Agreement—General Terms"
+          },
+          {
+            "url": "https://stripe.com/climate/legal",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/connect/legal",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/connect-account/legal",
+            "title": "Stripe Connected Account Agreement"
+          },
+          {
+            "url": "https://stripe.com/legal/connect",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/legal/connect-account",
+            "title": "Stripe Connected Account Agreement"
+          },
+          {
+            "url": "https://stripe.com/legal/vault-and-forward",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/legal/data-pipeline",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/atlas/legal",
+            "title": "Stripe Atlas Terms of Service"
+          },
+          {
+            "url": "https://stripe.com/legal/bank-accounts-for-platforms",
+            "title": "Stripe Treasury for Platforms: Bank Accounts - Platform"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 2555,
+          "creditsConsumed": 1,
+          "creditsRemaining": null,
+          "requestId": "4374477a-fa0e-4a1f-98f6-90469ed6b82e",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://stripe.com/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "htmlChars": 766319,
+          "markdownChars": 22419,
+          "markdownTokensEst": 5605,
+          "compressionRatio": 0.0293,
+          "jsonLdBlocks": 1,
+          "headingCount": 55,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 1216,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "d25b4f07-75e8-4c2e-9129-ba3175e8f38d",
+            "cacheStatus": "hit"
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 669011,
+            "rawVisibleChars": 13810,
+            "rawBlocked": false,
+            "rawLatencyMs": 1219,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 669003
+          },
+          "tags": []
+        },
+        {
+          "url": "https://stripe.com/legal",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Legal",
+          "htmlChars": 155633,
+          "markdownChars": 9535,
+          "markdownTokensEst": 2384,
+          "compressionRatio": 0.0613,
+          "jsonLdBlocks": 0,
+          "headingCount": 1,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 3836,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "04ecebd4-6fc8-4490-9d15-aa71f9dd3e36",
+            "cacheStatus": "miss"
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 155820,
+            "rawVisibleChars": 3175,
+            "rawBlocked": false,
+            "rawLatencyMs": 864,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 155820
+          },
+          "tags": []
+        },
+        {
+          "url": "https://stripe.com/atlas/legal",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Stripe Services Agreement—Service Terms",
+          "htmlChars": 907941,
+          "markdownChars": 666002,
+          "markdownTokensEst": 166501,
+          "compressionRatio": 0.7335,
+          "jsonLdBlocks": 0,
+          "headingCount": 413,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 2287,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "b2ec2c45-cd6b-4b43-b3b4-ade6887fb731",
+            "cacheStatus": "miss"
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 914226,
+            "rawVisibleChars": 637669,
+            "rawBlocked": false,
+            "rawLatencyMs": 2035,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 914226
+          },
+          "tags": [
+            "text-heavy"
+          ]
+        }
+      ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://stripe.com/llms.txt",
+          "linkCount": 307,
+          "chars": 69769
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "C",
+        "score": 63,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 6.1% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 6.1% of HTML size at the median page.",
+            "points": 8,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": false,
+            "detail": "0 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 307 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "2 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 10,
+            "maxPoints": 15
+          }
+        ]
+      },
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": null,
+        "wallMs": 6855,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 1829893,
+        "markdownChars": 697956,
+        "compressionRatio": 0.3814,
+        "medianCompressionRatio": 0.0613,
+        "partialFailure": false,
+        "failureReasons": []
       }
     },
     "anthropic.com": {
-      "schema": "webacan.factory.v1",
+      "schema": "webacan.factory.v2",
       "domain": "anthropic.com",
       "source": "preset",
       "builtAt": "2026-12-10T18:52:55.914Z",
@@ -569,7 +1438,7 @@
           "httpStatus": 200,
           "latencyMs": 351,
           "creditsConsumed": 10,
-          "creditsRemaining": 99544,
+          "creditsRemaining": null,
           "requestId": "f6bedfcb-0921-42b4-bab4-dfb47442923c",
           "cacheStatus": "hit"
         }
@@ -683,7 +1552,7 @@
           "httpStatus": 200,
           "latencyMs": 808,
           "creditsConsumed": 1,
-          "creditsRemaining": 99553,
+          "creditsRemaining": null,
           "requestId": "4e3fa55e-5845-4db0-95a3-f440e0329931",
           "cacheStatus": null
         }
@@ -706,10 +1575,22 @@
             "httpStatus": 200,
             "latencyMs": 582,
             "creditsConsumed": 1,
-            "creditsRemaining": 99543,
+            "creditsRemaining": null,
             "requestId": "d1c329b9-a7d5-46b0-9642-2985603a0ac1",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 180047,
+            "rawVisibleChars": 2000,
+            "rawBlocked": false,
+            "rawLatencyMs": 722,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 180047
+          },
+          "tags": []
         },
         {
           "url": "https://www.anthropic.com/legal",
@@ -728,10 +1609,22 @@
             "httpStatus": 200,
             "latencyMs": 438,
             "creditsConsumed": 1,
-            "creditsRemaining": 99543,
+            "creditsRemaining": null,
             "requestId": "64e5bb19-3c82-4305-ab61-a1b0d774c6a8",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 256560,
+            "rawVisibleChars": 4446,
+            "rawBlocked": false,
+            "rawLatencyMs": 1014,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 256560
+          },
+          "tags": []
         },
         {
           "url": "https://www.anthropic.com/news",
@@ -750,27 +1643,104 @@
             "httpStatus": 200,
             "latencyMs": 430,
             "creditsConsumed": 1,
-            "creditsRemaining": 99543,
+            "creditsRemaining": null,
             "requestId": "1af8a3e7-5d18-404a-bc12-fea4f84363aa",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 342117,
+            "rawVisibleChars": 15951,
+            "rawBlocked": false,
+            "rawLatencyMs": 1001,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 342117
+          },
+          "tags": []
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": false,
+          "status": 404,
+          "url": "https://anthropic.com/llms.txt",
+          "linkCount": 0,
+          "chars": 84289
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "D",
+        "score": 48,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 2.7% of HTML at the median; 0 of 3 serve markdown on request; no /llms.txt.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 2.7% of HTML size at the median page.",
+            "points": 3,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": false,
+            "detail": "0 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": false,
+            "detail": "/llms.txt is missing or not plain text.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 14,
-        "creditsRemaining": 99543,
+        "creditsRemaining": null,
         "wallMs": 1579,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
         "htmlChars": 794911,
         "markdownChars": 38100,
-        "compressionRatio": 0.0479
+        "compressionRatio": 0.0479,
+        "medianCompressionRatio": 0.0268,
+        "partialFailure": false,
+        "failureReasons": []
       }
     },
     "vercel.com": {
-      "schema": "webacan.factory.v1",
+      "schema": "webacan.factory.v2",
       "domain": "vercel.com",
       "source": "preset",
       "builtAt": "2026-12-10T18:53:03.059Z",
@@ -824,7 +1794,7 @@
           "httpStatus": 200,
           "latencyMs": 345,
           "creditsConsumed": 10,
-          "creditsRemaining": 99534,
+          "creditsRemaining": null,
           "requestId": "95855e8b-198d-4da3-8f22-ba27b9d78ac3",
           "cacheStatus": "hit"
         }
@@ -938,7 +1908,7 @@
           "httpStatus": 200,
           "latencyMs": 636,
           "creditsConsumed": 1,
-          "creditsRemaining": 99543,
+          "creditsRemaining": null,
           "requestId": "6d20dcc6-9e62-48e5-8bc8-1966c658ef76",
           "cacheStatus": null
         }
@@ -961,10 +1931,24 @@
             "httpStatus": 200,
             "latencyMs": 468,
             "creditsConsumed": 1,
-            "creditsRemaining": 99543,
+            "creditsRemaining": null,
             "requestId": "aeaa660b-f00f-43e3-bfec-92abe599de8c",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 616533,
+            "rawVisibleChars": 3718,
+            "rawBlocked": false,
+            "rawLatencyMs": 657,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 15301
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         },
         {
           "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci/list_vercel_ci_invocations",
@@ -983,10 +1967,24 @@
             "httpStatus": 200,
             "latencyMs": 574,
             "creditsConsumed": 1,
-            "creditsRemaining": 99529,
+            "creditsRemaining": null,
             "requestId": "1dfb2ba9-74ac-47e4-bc27-c94bf79797fe",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 812587,
+            "rawVisibleChars": 4416,
+            "rawBlocked": false,
+            "rawLatencyMs": 1024,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 7099
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         },
         {
           "url": "https://vercel.com/connect/mem",
@@ -1005,27 +2003,106 @@
             "httpStatus": 200,
             "latencyMs": 5571,
             "creditsConsumed": 1,
-            "creditsRemaining": 99529,
+            "creditsRemaining": null,
             "requestId": "49d310d4-ce86-4d08-ae75-882a193cd982",
             "cacheStatus": "miss"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 529038,
+            "rawVisibleChars": 4197,
+            "rawBlocked": false,
+            "rawLatencyMs": 1022,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 2801
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://vercel.com/llms.txt",
+          "linkCount": 112,
+          "chars": 15117
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "B",
+        "score": 77,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 1.6% of HTML at the median; 3 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 1.6% of HTML size at the median page.",
+            "points": 2,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": true,
+            "detail": "3 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 112 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 14,
-        "creditsRemaining": 99529,
+        "creditsRemaining": null,
         "wallMs": 7145,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
         "htmlChars": 1955073,
         "markdownChars": 30354,
-        "compressionRatio": 0.0155
+        "compressionRatio": 0.0155,
+        "medianCompressionRatio": 0.0162,
+        "partialFailure": false,
+        "failureReasons": []
       }
     },
     "context.dev": {
-      "schema": "webacan.factory.v1",
+      "schema": "webacan.factory.v2",
       "domain": "context.dev",
       "source": "preset",
       "builtAt": "2026-12-10T18:53:09.344Z",
@@ -1078,7 +2155,7 @@
           "httpStatus": 200,
           "latencyMs": 367,
           "creditsConsumed": 0,
-          "creditsRemaining": 99526,
+          "creditsRemaining": null,
           "requestId": "df63587d-9e6d-4423-b198-c90ddc9796ef",
           "cacheStatus": "hit"
         }
@@ -1192,7 +2269,7 @@
           "httpStatus": 200,
           "latencyMs": 815,
           "creditsConsumed": 1,
-          "creditsRemaining": 99525,
+          "creditsRemaining": null,
           "requestId": "10443e3b-296b-40b4-8136-95b811d53d61",
           "cacheStatus": null
         }
@@ -1215,10 +2292,24 @@
             "httpStatus": 200,
             "latencyMs": 749,
             "creditsConsumed": 1,
-            "creditsRemaining": 99525,
+            "creditsRemaining": null,
             "requestId": "1e6d9f02-00fd-4be9-88cb-2645c86cf011",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 1316168,
+            "rawVisibleChars": 23405,
+            "rawBlocked": false,
+            "rawLatencyMs": 1450,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 10949
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         },
         {
           "url": "https://www.context.dev/free-tools",
@@ -1237,10 +2328,24 @@
             "httpStatus": 200,
             "latencyMs": 540,
             "creditsConsumed": 1,
-            "creditsRemaining": 99524,
+            "creditsRemaining": null,
             "requestId": "6b4150b9-dea0-462e-8d2a-fa1d1dee0f28",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 661250,
+            "rawVisibleChars": 7959,
+            "rawBlocked": false,
+            "rawLatencyMs": 1526,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 7595
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         },
         {
           "url": "https://www.context.dev/data",
@@ -1259,27 +2364,106 @@
             "httpStatus": 200,
             "latencyMs": 3883,
             "creditsConsumed": 1,
-            "creditsRemaining": 99524,
+            "creditsRemaining": null,
             "requestId": "2250e4da-37a1-4417-97cd-97633b90b380",
             "cacheStatus": "miss"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 777155,
+            "rawVisibleChars": 9288,
+            "rawBlocked": false,
+            "rawLatencyMs": 1644,
+            "rawError": null,
+            "markdownNegotiated": true,
+            "markdownContentType": "text/markdown; charset=utf-8",
+            "markdownNegotiatedBytes": 5595
+          },
+          "tags": [
+            "served-as-markdown"
+          ]
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://context.dev/llms.txt",
+          "linkCount": 148,
+          "chars": 32213
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "B",
+        "score": 77,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 1.8% of HTML at the median; 3 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 1.8% of HTML size at the median page.",
+            "points": 2,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": true,
+            "detail": "3 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 148 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 4,
-        "creditsRemaining": 99524,
+        "creditsRemaining": null,
         "wallMs": 6285,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
         "htmlChars": 3948739,
         "markdownChars": 66697,
-        "compressionRatio": 0.0169
+        "compressionRatio": 0.0169,
+        "medianCompressionRatio": 0.0182,
+        "partialFailure": false,
+        "failureReasons": []
       }
     },
     "github.com": {
-      "schema": "webacan.factory.v1",
+      "schema": "webacan.factory.v2",
       "domain": "github.com",
       "source": "preset",
       "builtAt": "2026-12-10T18:53:11.539Z",
@@ -1332,7 +2516,7 @@
           "httpStatus": 200,
           "latencyMs": 401,
           "creditsConsumed": 10,
-          "creditsRemaining": 99512,
+          "creditsRemaining": null,
           "requestId": "4aad2361-262d-45e2-8f3c-b19ea546591b",
           "cacheStatus": "hit"
         }
@@ -1422,7 +2606,7 @@
           "httpStatus": 200,
           "latencyMs": 510,
           "creditsConsumed": 1,
-          "creditsRemaining": 99521,
+          "creditsRemaining": null,
           "requestId": "dfcf305d-b333-442d-baa3-1d932eccab25",
           "cacheStatus": null
         }
@@ -1445,10 +2629,22 @@
             "httpStatus": 200,
             "latencyMs": 702,
             "creditsConsumed": 1,
-            "creditsRemaining": 99511,
+            "creditsRemaining": null,
             "requestId": "9e41d372-be68-4181-9eb3-fdd41eb337d0",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 539065,
+            "rawVisibleChars": 8146,
+            "rawBlocked": false,
+            "rawLatencyMs": 642,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 0
+          },
+          "tags": []
         },
         {
           "url": "https://github.com/customer-stories",
@@ -1467,10 +2663,22 @@
             "httpStatus": 200,
             "latencyMs": 635,
             "creditsConsumed": 1,
-            "creditsRemaining": 99511,
+            "creditsRemaining": null,
             "requestId": "7f5e0bbf-8d2e-4dc0-9d03-51234a047906",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 322455,
+            "rawVisibleChars": 8611,
+            "rawBlocked": false,
+            "rawLatencyMs": 1131,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/plain",
+            "markdownNegotiatedBytes": 0
+          },
+          "tags": []
         },
         {
           "url": "https://github.com/about",
@@ -1489,23 +2697,100 @@
             "httpStatus": 200,
             "latencyMs": 496,
             "creditsConsumed": 1,
-            "creditsRemaining": 99511,
+            "creditsRemaining": null,
             "requestId": "cdcbb697-e73a-44a2-b585-4ae0469ec28c",
             "cacheStatus": "hit"
-          }
+          },
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 258867,
+            "rawVisibleChars": 4779,
+            "rawBlocked": false,
+            "rawLatencyMs": 881,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 0
+          },
+          "tags": []
         }
       ],
+      "siteProbes": {
+        "llmsTxt": {
+          "ok": true,
+          "status": 200,
+          "url": "https://github.com/llms.txt",
+          "linkCount": 117,
+          "chars": 28649
+        },
+        "robotsTxt": {
+          "ok": true,
+          "status": 200,
+          "blocksAiBots": false
+        }
+      },
+      "ax": {
+        "grade": "B",
+        "score": 65,
+        "sampleSize": 3,
+        "headline": "3 of 3 pages answer plain fetches; markdown is 3.8% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
+        "checks": [
+          {
+            "id": "raw_access",
+            "label": "Answers plain fetches",
+            "pass": true,
+            "detail": "3 of 3 sampled pages return real HTML to a plain GET.",
+            "points": 30,
+            "maxPoints": 30
+          },
+          {
+            "id": "content_share",
+            "label": "Content share of HTML",
+            "pass": false,
+            "detail": "Markdown is 3.8% of HTML size at the median page.",
+            "points": 5,
+            "maxPoints": 25
+          },
+          {
+            "id": "markdown_negotiation",
+            "label": "Serves markdown on request",
+            "pass": false,
+            "detail": "0 of 3 sampled pages answer Accept: text/markdown.",
+            "points": 0,
+            "maxPoints": 15
+          },
+          {
+            "id": "llms_txt",
+            "label": "Publishes /llms.txt",
+            "pass": true,
+            "detail": "/llms.txt lists 117 links.",
+            "points": 15,
+            "maxPoints": 15
+          },
+          {
+            "id": "structure",
+            "label": "Structured for machines",
+            "pass": true,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
+            "maxPoints": 15
+          }
+        ]
+      },
       "totals": {
         "apiCalls": 5,
         "creditsConsumed": 14,
-        "creditsRemaining": 99511,
+        "creditsRemaining": null,
         "wallMs": 2194,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
         "htmlChars": 1155227,
         "markdownChars": 46352,
-        "compressionRatio": 0.0401
+        "compressionRatio": 0.0401,
+        "medianCompressionRatio": 0.0376,
+        "partialFailure": false,
+        "failureReasons": []
       }
     }
   }
