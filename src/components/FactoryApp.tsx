@@ -226,7 +226,7 @@ export default function FactoryApp() {
       {model && missing > 0 && !versus ? (
         <div className="banner partial" role="status">
           <p>
-            {`${missing} of ${model.totals.pagesTotal} ${missing === 1 ? 'page' : 'pages'} did not come back from Context.dev. Numbers cover ${model.totals.pagesOk} ${model.totals.pagesOk === 1 ? 'page' : 'pages'}.`}
+            {`${missing} of ${model.totals.pagesTotal} ${model.totals.pagesTotal === 1 ? 'page' : 'pages'} did not come back from Context.dev in time. Numbers cover ${model.totals.pagesOk} ${model.totals.pagesOk === 1 ? 'page' : 'pages'}.`}
           </p>
           {model.totals.failureReasons.length ? (
             <ul>
