@@ -1,0 +1,1512 @@
+{
+  "generatedAt": "2026-12-10T18:53:11.539Z",
+  "order": [
+    "stripe.com",
+    "linear.app",
+    "anthropic.com",
+    "vercel.com",
+    "context.dev",
+    "github.com"
+  ],
+  "models": {
+    "stripe.com": {
+      "schema": "webacan.factory.v1",
+      "domain": "stripe.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:52:48.949Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "198.202.176.161",
+          "198.137.150.161"
+        ],
+        "error": null,
+        "latencyMs": 115
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Stripe",
+        "slogan": "Financial infrastructure to grow your revenue.",
+        "description": "Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models, manage money movement, and create card-issuing programs. Its offerings also include fraud prevention, ...",
+        "accent": "#533AFD",
+        "colors": [
+          {
+            "hex": "#533AFD",
+            "name": "Meteor Shower",
+            "source": "site"
+          },
+          {
+            "hex": "#A494FC",
+            "name": "Cobalite",
+            "source": "logo"
+          },
+          {
+            "hex": "#040404",
+            "name": "Armor Wash",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg",
+        "industries": [
+          "Finance",
+          "Technology"
+        ],
+        "employeesRange": "5001 to 10000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 1052,
+          "creditsConsumed": 10,
+          "creditsRemaining": 99572,
+          "requestId": "0b0e58a0-7f8a-42c6-957c-cdb835a76031",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/legal",
+            "count": 95,
+            "sample": {
+              "url": "https://stripe.com/legal",
+              "title": "Legal"
+            }
+          },
+          {
+            "name": "/atlas",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/atlas/legal",
+              "title": "Stripe Atlas Terms of Service"
+            }
+          },
+          {
+            "name": "/climate",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/climate/legal",
+              "title": "Stripe Services Agreement—Service Terms"
+            }
+          },
+          {
+            "name": "/connect",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/connect/legal",
+              "title": "Stripe Services Agreement—Service Terms"
+            }
+          },
+          {
+            "name": "/connect-account",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/connect-account/legal",
+              "title": "Stripe Connected Account Agreement"
+            }
+          },
+          {
+            "name": "/ssa",
+            "count": 1,
+            "sample": {
+              "url": "https://stripe.com/ssa",
+              "title": "Stripe Services Agreement—General Terms"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://stripe.com/legal",
+            "title": "Legal"
+          },
+          {
+            "url": "https://stripe.com/legal/ssa",
+            "title": "Stripe Services Agreement—General Terms"
+          },
+          {
+            "url": "https://stripe.com/ssa",
+            "title": "Stripe Services Agreement—General Terms"
+          },
+          {
+            "url": "https://stripe.com/climate/legal",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/connect/legal",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/connect-account/legal",
+            "title": "Stripe Connected Account Agreement"
+          },
+          {
+            "url": "https://stripe.com/legal/connect",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/legal/connect-account",
+            "title": "Stripe Connected Account Agreement"
+          },
+          {
+            "url": "https://stripe.com/legal/vault-and-forward",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/legal/data-pipeline",
+            "title": "Stripe Services Agreement—Service Terms"
+          },
+          {
+            "url": "https://stripe.com/atlas/legal",
+            "title": "Stripe Atlas Terms of Service"
+          },
+          {
+            "url": "https://stripe.com/legal/bank-accounts-for-platforms",
+            "title": "Stripe Treasury for Platforms: Bank Accounts - Platform"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 2555,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99581,
+          "requestId": "4374477a-fa0e-4a1f-98f6-90469ed6b82e",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://stripe.com/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "htmlChars": 766319,
+          "markdownChars": 22419,
+          "markdownTokensEst": 5605,
+          "compressionRatio": 0.0293,
+          "jsonLdBlocks": 1,
+          "headingCount": 55,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 1216,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99581,
+            "requestId": "d25b4f07-75e8-4c2e-9129-ba3175e8f38d",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://stripe.com/legal",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Legal",
+          "htmlChars": 155633,
+          "markdownChars": 9535,
+          "markdownTokensEst": 2384,
+          "compressionRatio": 0.0613,
+          "jsonLdBlocks": 0,
+          "headingCount": 1,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 3836,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99569,
+            "requestId": "04ecebd4-6fc8-4490-9d15-aa71f9dd3e36",
+            "cacheStatus": "miss"
+          }
+        },
+        {
+          "url": "https://stripe.com/atlas/legal",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Stripe Services Agreement—Service Terms",
+          "htmlChars": 907941,
+          "markdownChars": 666002,
+          "markdownTokensEst": 166501,
+          "compressionRatio": 0.7335,
+          "jsonLdBlocks": 0,
+          "headingCount": 413,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 2287,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99569,
+            "requestId": "b2ec2c45-cd6b-4b43-b3b4-ade6887fb731",
+            "cacheStatus": "miss"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": 99569,
+        "wallMs": 6855,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 1829893,
+        "markdownChars": 697956,
+        "compressionRatio": 0.3814
+      }
+    },
+    "linear.app": {
+      "schema": "webacan.factory.v1",
+      "domain": "linear.app",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:52:54.335Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "172.64.147.211",
+          "104.18.40.45"
+        ],
+        "error": null,
+        "latencyMs": 41
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Linear",
+        "slogan": "Where your team plans, builds, and reviews software.",
+        "description": "Linear is a product development system for teams and AI agents. It brings customer feedback, planning, specifications, issues, projects, code, and reviews together in one shared workspace. Teams use Linear to organize product work, coordinate software development, start and manage coding-agent work, and review chang...",
+        "accent": "#7170FF",
+        "colors": [
+          {
+            "hex": "#7170FF",
+            "name": "Stargate Shimmer",
+            "source": "site"
+          },
+          {
+            "hex": "#000000",
+            "name": "Black",
+            "source": "site"
+          },
+          {
+            "hex": "#8C9494",
+            "name": "Millennium Silver",
+            "source": "logo"
+          },
+          {
+            "hex": "#202022",
+            "name": "Lead",
+            "source": "logo"
+          },
+          {
+            "hex": "#D7D7D7",
+            "name": "Cape Hope",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/a316745e-1eaa-4d4f-a072-528b8fca9452.svg",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "51 to 200",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 344,
+          "creditsConsumed": 10,
+          "creditsRemaining": 99558,
+          "requestId": "0e6624e7-e784-4f3d-909f-a726442b2cb4",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/now",
+            "count": 50,
+            "sample": {
+              "url": "https://linear.app/now",
+              "title": "Now – Updates from the Linear team"
+            }
+          },
+          {
+            "name": "/releases",
+            "count": 4,
+            "sample": {
+              "url": "https://linear.app/releases/2020-12",
+              "title": "Linear Release 2020.12"
+            }
+          },
+          {
+            "name": "/switch",
+            "count": 4,
+            "sample": {
+              "url": "https://linear.app/switch",
+              "title": "Switch to Linear – Linear"
+            }
+          },
+          {
+            "name": "/contact",
+            "count": 3,
+            "sample": {
+              "url": "https://linear.app/contact",
+              "title": "Contact us – Linear"
+            }
+          },
+          {
+            "name": "/data",
+            "count": 2,
+            "sample": {
+              "url": "https://linear.app/data",
+              "title": "How teams build – Linear"
+            }
+          },
+          {
+            "name": "/security",
+            "count": 2,
+            "sample": {
+              "url": "https://linear.app/security",
+              "title": "Security – Linear"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://linear.app",
+            "title": "Linear – Plan, build, and review software"
+          },
+          {
+            "url": "https://linear.app/about",
+            "title": "About – Linear"
+          },
+          {
+            "url": "https://linear.app/agents",
+            "title": "Linear for Agents"
+          },
+          {
+            "url": "https://linear.app/ai",
+            "title": "Linear – Agents that follow work from conversation to code"
+          },
+          {
+            "url": "https://linear.app/careers",
+            "title": "We’re hiring – Linear"
+          },
+          {
+            "url": "https://linear.app/changelog",
+            "title": "Changelog – Linear"
+          },
+          {
+            "url": "https://linear.app/resource-kit",
+            "title": "Linear Resource Kit"
+          },
+          {
+            "url": "https://linear.app/contact",
+            "title": "Contact us – Linear"
+          },
+          {
+            "url": "https://linear.app/contact/sales",
+            "title": "Talk to sales – Linear"
+          },
+          {
+            "url": "https://linear.app/contact/support",
+            "title": "Contact support – Linear"
+          },
+          {
+            "url": "https://linear.app/customers",
+            "title": "Linear Customers"
+          },
+          {
+            "url": "https://linear.app/customer-requests",
+            "title": "Customer Requests – Linear"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 713,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99567,
+          "requestId": "d402517f-14cb-476b-868d-e5a3ff5fc389",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://linear.app/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": null,
+          "htmlChars": 3034,
+          "markdownChars": 3033,
+          "markdownTokensEst": 758,
+          "compressionRatio": 0.9997,
+          "jsonLdBlocks": 0,
+          "headingCount": 0,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 546,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99567,
+            "requestId": "fce15db5-b516-4c55-a86b-850825e9f24b",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://linear.app/now",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Now – Updates from the Linear team",
+          "htmlChars": 808554,
+          "markdownChars": 11718,
+          "markdownTokensEst": 2930,
+          "compressionRatio": 0.0145,
+          "jsonLdBlocks": 0,
+          "headingCount": 37,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 535,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99555,
+            "requestId": "85c83d35-78d3-44ee-9cea-4be659d4d482",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://linear.app/releases/2020-12",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Linear Release 2020.12",
+          "htmlChars": 435408,
+          "markdownChars": 6396,
+          "markdownTokensEst": 1599,
+          "compressionRatio": 0.0147,
+          "jsonLdBlocks": 0,
+          "headingCount": 21,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 3854,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99555,
+            "requestId": "83a8c225-f29b-48b5-b388-033588390067",
+            "cacheStatus": "miss"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": 99555,
+        "wallMs": 5379,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 1246996,
+        "markdownChars": 21147,
+        "compressionRatio": 0.017
+      }
+    },
+    "anthropic.com": {
+      "schema": "webacan.factory.v1",
+      "domain": "anthropic.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:52:55.914Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "160.79.104.10"
+        ],
+        "error": null,
+        "latencyMs": 61
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Anthropic",
+        "slogan": "Building reliable, interpretable, and steerable AI for humanity’s benefit.",
+        "description": "Anthropic is an AI safety and research company and a public benefit corporation dedicated to building reliable, interpretable, and steerable AI systems. Its mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity. Anthropic develops AI models and products, includin...",
+        "accent": null,
+        "colors": [
+          {
+            "hex": "#E8E6DC",
+            "name": "Narvik",
+            "source": "site"
+          },
+          {
+            "hex": "#141413",
+            "name": "Distinctive Lack of Hue",
+            "source": "site"
+          },
+          {
+            "hex": "#7C7C7B",
+            "name": "Stormy Grey",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/c73d7cc5-155b-495b-ab6c-59532ef6559b.svg",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "501 to 1000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 351,
+          "creditsConsumed": 10,
+          "creditsRemaining": 99544,
+          "requestId": "f6bedfcb-0921-42b4-bab4-dfb47442923c",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/legal",
+            "count": 31,
+            "sample": {
+              "url": "https://www.anthropic.com/legal",
+              "title": "Legal Center"
+            }
+          },
+          {
+            "name": "/news",
+            "count": 19,
+            "sample": {
+              "url": "https://www.anthropic.com/news",
+              "title": "Newsroom"
+            }
+          },
+          {
+            "name": "/events",
+            "count": 9,
+            "sample": {
+              "url": "https://www.anthropic.com/events",
+              "title": "Events \\ Anthropic"
+            }
+          },
+          {
+            "name": "/claude",
+            "count": 5,
+            "sample": {
+              "url": "https://www.anthropic.com/claude/fable",
+              "title": "Claude Fable"
+            }
+          },
+          {
+            "name": "/features",
+            "count": 5,
+            "sample": {
+              "url": "https://www.anthropic.com/features/81k-interviews",
+              "title": "What 81,000 people want from AI"
+            }
+          },
+          {
+            "name": "/institute",
+            "count": 4,
+            "sample": {
+              "url": "https://www.anthropic.com/institute",
+              "title": "The Anthropic Institute"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://www.anthropic.com",
+            "title": "Home"
+          },
+          {
+            "url": "https://www.anthropic.com/about-anthropic-interviewer",
+            "title": "About Anthropic Interviewer"
+          },
+          {
+            "url": "https://www.anthropic.com/ai-for-science-program-rules",
+            "title": "Anthropic’s AI for Science Program Official Rules"
+          },
+          {
+            "url": "https://www.anthropic.com/beneficial-deployments",
+            "title": "Beneficial Deployments"
+          },
+          {
+            "url": "https://www.anthropic.com/candidate-ai-guidance",
+            "title": "Guidance on Candidates' AI Usage"
+          },
+          {
+            "url": "https://www.anthropic.com/careers",
+            "title": "Careers"
+          },
+          {
+            "url": "https://www.anthropic.com/careers/jobs",
+            "title": "Jobs"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-corps",
+            "title": "Claude Corps"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-corps/fellow",
+            "title": "Claude Corps fellows FAQ"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-corps/host",
+            "title": "Claude Corps hosts FAQ"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+            "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1"
+          },
+          {
+            "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+            "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 808,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99553,
+          "requestId": "4e3fa55e-5845-4db0-95a3-f440e0329931",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://anthropic.com/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "Home",
+          "htmlChars": 195376,
+          "markdownChars": 3955,
+          "markdownTokensEst": 989,
+          "compressionRatio": 0.0202,
+          "jsonLdBlocks": 1,
+          "headingCount": 21,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 582,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99543,
+            "requestId": "d1c329b9-a7d5-46b0-9642-2985603a0ac1",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/legal",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Legal Center",
+          "htmlChars": 257241,
+          "markdownChars": 6892,
+          "markdownTokensEst": 1723,
+          "compressionRatio": 0.0268,
+          "jsonLdBlocks": 0,
+          "headingCount": 47,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 438,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99543,
+            "requestId": "64e5bb19-3c82-4305-ab61-a1b0d774c6a8",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/news",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Newsroom",
+          "htmlChars": 342294,
+          "markdownChars": 27253,
+          "markdownTokensEst": 6813,
+          "compressionRatio": 0.0796,
+          "jsonLdBlocks": 0,
+          "headingCount": 76,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 430,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99543,
+            "requestId": "1af8a3e7-5d18-404a-bc12-fea4f84363aa",
+            "cacheStatus": "hit"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": 99543,
+        "wallMs": 1579,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 794911,
+        "markdownChars": 38100,
+        "compressionRatio": 0.0479
+      }
+    },
+    "vercel.com": {
+      "schema": "webacan.factory.v1",
+      "domain": "vercel.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:53:03.059Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "64.239.109.129",
+          "64.239.109.65"
+        ],
+        "error": null,
+        "latencyMs": 37
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Vercel",
+        "slogan": "The autonomous stack for every app and agent.",
+        "description": "Vercel provides infrastructure for building, deploying, and running web apps and AI agents. Its platform includes tools for AI model access, sandboxed execution, durable workflows, backend services, compute, content delivery, observability, and security. Vercel also offers frameworks, SDKs, and deployment services f...",
+        "accent": null,
+        "colors": [
+          {
+            "hex": "#171717",
+            "name": "Cynical Black",
+            "source": "site"
+          },
+          {
+            "hex": "#FAFAFA",
+            "name": "Dr. White",
+            "source": "site"
+          },
+          {
+            "hex": "#7C7C7C",
+            "name": "Namara Grey",
+            "source": "logo"
+          },
+          {
+            "hex": "#CDCDCD",
+            "name": "Compact Disc Grey",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/394f6f36-cd8d-43e6-9240-4ce3c82c30d8.png",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "501 to 1000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 345,
+          "creditsConsumed": 10,
+          "creditsRemaining": 99534,
+          "requestId": "95855e8b-198d-4da3-8f22-ba27b9d78ac3",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/docs",
+            "count": 36,
+            "sample": {
+              "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci/list_vercel_ci_invocations",
+              "title": "list_vercel_ci_invocations"
+            }
+          },
+          {
+            "name": "/connect",
+            "count": 22,
+            "sample": {
+              "url": "https://vercel.com/connect/mem",
+              "title": "Mem Integration - Vercel Connect"
+            }
+          },
+          {
+            "name": "/kb",
+            "count": 13,
+            "sample": {
+              "url": "https://vercel.com/kb/tanstack",
+              "title": "TanStack | Vercel Knowledge Base"
+            }
+          },
+          {
+            "name": "/changelog",
+            "count": 7,
+            "sample": {
+              "url": "https://vercel.com/changelog/page/178",
+              "title": "Changelog – Page 178 - Vercel"
+            }
+          },
+          {
+            "name": "/blog",
+            "count": 6,
+            "sample": {
+              "url": "https://vercel.com/blog/page/2",
+              "title": "Blog – Page 2 - Vercel"
+            }
+          },
+          {
+            "name": "/geist",
+            "count": 6,
+            "sample": {
+              "url": "https://vercel.com/geist/radio",
+              "title": "Geist"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://vercel.com/pricing",
+            "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans"
+          },
+          {
+            "url": "https://vercel.com/ai",
+            "title": "AI apps and agents - Vercel"
+          },
+          {
+            "url": "https://vercel.com/enterprise",
+            "title": "Enterprise - Vercel"
+          },
+          {
+            "url": "https://vercel.com/oss",
+            "title": "Open Source Software by Vercel"
+          },
+          {
+            "url": "https://vercel.com/geist/radio",
+            "title": "Geist"
+          },
+          {
+            "url": "https://vercel.com/blog/page/2",
+            "title": "Blog – Page 2 - Vercel"
+          },
+          {
+            "url": "https://vercel.com/geist/phone",
+            "title": "Geist"
+          },
+          {
+            "url": "https://vercel.com/ship/2024",
+            "title": "Vercel Ship"
+          },
+          {
+            "url": "https://vercel.com/connect/mem",
+            "title": "Mem Integration - Vercel Connect"
+          },
+          {
+            "url": "https://vercel.com/connect/plutus",
+            "title": "Plutus Integration - Vercel Connect"
+          },
+          {
+            "url": "https://vercel.com/geist/label",
+            "title": "Geist"
+          },
+          {
+            "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci/list_vercel_ci_invocations",
+            "title": "list_vercel_ci_invocations"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 636,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99543,
+          "requestId": "6d20dcc6-9e62-48e5-8bc8-1966c658ef76",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://vercel.com/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "Agentic Infrastructure - Vercel",
+          "htmlChars": 616474,
+          "markdownChars": 8031,
+          "markdownTokensEst": 2008,
+          "compressionRatio": 0.013,
+          "jsonLdBlocks": 3,
+          "headingCount": 18,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 468,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99543,
+            "requestId": "aeaa660b-f00f-43e3-bfec-92abe599de8c",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://vercel.com/docs/agent-resources/vercel-mcp/tools/vercel-ci/list_vercel_ci_invocations",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "list_vercel_ci_invocations",
+          "htmlChars": 813027,
+          "markdownChars": 13181,
+          "markdownTokensEst": 3295,
+          "compressionRatio": 0.0162,
+          "jsonLdBlocks": 3,
+          "headingCount": 15,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 574,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99529,
+            "requestId": "1dfb2ba9-74ac-47e4-bc27-c94bf79797fe",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://vercel.com/connect/mem",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Mem Integration - Vercel Connect",
+          "htmlChars": 525572,
+          "markdownChars": 9142,
+          "markdownTokensEst": 2286,
+          "compressionRatio": 0.0174,
+          "jsonLdBlocks": 2,
+          "headingCount": 27,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 5571,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99529,
+            "requestId": "49d310d4-ce86-4d08-ae75-882a193cd982",
+            "cacheStatus": "miss"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": 99529,
+        "wallMs": 7145,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 1955073,
+        "markdownChars": 30354,
+        "compressionRatio": 0.0155
+      }
+    },
+    "context.dev": {
+      "schema": "webacan.factory.v1",
+      "domain": "context.dev",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:53:09.344Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "216.150.1.1"
+        ],
+        "error": null,
+        "latencyMs": 42
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "Context",
+        "slogan": "Powering agents and products with the world's data.",
+        "description": "Context.dev provides web search, scraping, crawling, and data retrieval infrastructure for AI products and agents. Its APIs and MCP server let developers search the live web, extract pages as clean Markdown, discover URLs across websites, monitor changes, research questions, and retrieve company and brand data. Cont...",
+        "accent": "#2563EB",
+        "colors": [
+          {
+            "hex": "#2563EB",
+            "name": "Azul",
+            "source": "site"
+          },
+          {
+            "hex": "#FFFFFF",
+            "name": "White",
+            "source": "site"
+          },
+          {
+            "hex": "#8CACF4",
+            "name": "Kitten’s Eye",
+            "source": "logo"
+          },
+          {
+            "hex": "#040404",
+            "name": "Armor Wash",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/22332d9a-46c5-4262-8734-9afe07883d4f.svg",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "1 to 10",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 367,
+          "creditsConsumed": 0,
+          "creditsRemaining": 99526,
+          "requestId": "df63587d-9e6d-4423-b198-c90ddc9796ef",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/free-tools",
+            "count": 22,
+            "sample": {
+              "url": "https://www.context.dev/free-tools",
+              "title": "Free SEO & AI Tools: AI-SEO / GEO Checker, Design.md Generator, and More | Context.dev"
+            }
+          },
+          {
+            "name": "/data",
+            "count": 15,
+            "sample": {
+              "url": "https://www.context.dev/data",
+              "title": "Web Data APIs: Scrape, Crawl, Research & Monitor | Context.dev"
+            }
+          },
+          {
+            "name": "/compare",
+            "count": 7,
+            "sample": {
+              "url": "https://www.context.dev/compare",
+              "title": "Context.dev vs Alternatives: Web Scraping APIs | Context.dev"
+            }
+          },
+          {
+            "name": "/integrations",
+            "count": 5,
+            "sample": {
+              "url": "https://www.context.dev/integrations",
+              "title": "Context.dev Integrations: Connect your tools"
+            }
+          },
+          {
+            "name": "/glossary",
+            "count": 3,
+            "sample": {
+              "url": "https://www.context.dev/glossary/http-errors",
+              "title": "HTTP Error Codes Explained, With Fixes | Context.dev"
+            }
+          },
+          {
+            "name": "/dpa",
+            "count": 2,
+            "sample": {
+              "url": "https://www.context.dev/dpa",
+              "title": "Data Processing Addendum | Context.dev - Web Scraping API for AI Agents"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://www.context.dev",
+            "title": "Context.dev: Web Scraping API for AI Agents (Scrape, Search, Crawl)"
+          },
+          {
+            "url": "https://www.context.dev/pricing",
+            "title": "Web Scraping API Pricing: Plans from $0 | Context.dev"
+          },
+          {
+            "url": "https://www.context.dev/mcp",
+            "title": "Context.dev MCP: Web context for your AI tools"
+          },
+          {
+            "url": "https://www.context.dev/cli",
+            "title": "Context.dev CLI: Web context from your terminal"
+          },
+          {
+            "url": "https://www.context.dev/integrations",
+            "title": "Context.dev Integrations: Connect your tools"
+          },
+          {
+            "url": "https://www.context.dev/integrations/muse",
+            "title": null
+          },
+          {
+            "url": "https://www.context.dev/integrations/instinct",
+            "title": null
+          },
+          {
+            "url": "https://www.context.dev/integrations/town",
+            "title": null
+          },
+          {
+            "url": "https://www.context.dev/integrations/poke",
+            "title": null
+          },
+          {
+            "url": "https://www.context.dev/chatgpt",
+            "title": "Context.dev for ChatGPT | Live Web Search & Scraping Plugin"
+          },
+          {
+            "url": "https://www.context.dev/taste",
+            "title": "Taste API for Coding Agents: Screenshots, CSS, Brand Kits & DESIGN.md | Context.dev"
+          },
+          {
+            "url": "https://www.context.dev/web-scraping-api",
+            "title": "Web Scraping API for AI Agents: URL to Markdown, HTML, JSON"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 815,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99525,
+          "requestId": "10443e3b-296b-40b4-8136-95b811d53d61",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://context.dev/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "Context.dev: Web Scraping API for AI Agents (Scrape, Search, Crawl)",
+          "htmlChars": 1934202,
+          "markdownChars": 35117,
+          "markdownTokensEst": 8779,
+          "compressionRatio": 0.0182,
+          "jsonLdBlocks": 7,
+          "headingCount": 43,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 749,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99525,
+            "requestId": "1e6d9f02-00fd-4be9-88cb-2645c86cf011",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://www.context.dev/free-tools",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Free SEO & AI Tools: AI-SEO / GEO Checker, Design.md Generator, and More | Context.dev",
+          "htmlChars": 660207,
+          "markdownChars": 13077,
+          "markdownTokensEst": 3269,
+          "compressionRatio": 0.0198,
+          "jsonLdBlocks": 3,
+          "headingCount": 31,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 540,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99524,
+            "requestId": "6b4150b9-dea0-462e-8d2a-fa1d1dee0f28",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://www.context.dev/data",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Web Data APIs: Scrape, Crawl, Research & Monitor | Context.dev",
+          "htmlChars": 1354330,
+          "markdownChars": 18503,
+          "markdownTokensEst": 4626,
+          "compressionRatio": 0.0137,
+          "jsonLdBlocks": 4,
+          "headingCount": 21,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 3883,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99524,
+            "requestId": "2250e4da-37a1-4417-97cd-97633b90b380",
+            "cacheStatus": "miss"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 4,
+        "creditsRemaining": 99524,
+        "wallMs": 6285,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 3948739,
+        "markdownChars": 66697,
+        "compressionRatio": 0.0169
+      }
+    },
+    "github.com": {
+      "schema": "webacan.factory.v1",
+      "domain": "github.com",
+      "source": "preset",
+      "builtAt": "2026-12-10T18:53:11.539Z",
+      "cacheStatus": "PRESET",
+      "gate": {
+        "ok": true,
+        "addresses": [
+          "57.155.223.240"
+        ],
+        "error": null,
+        "latencyMs": 45
+      },
+      "brand": {
+        "ok": true,
+        "error": null,
+        "title": "GitHub",
+        "slogan": "The future of building happens together",
+        "description": "GitHub is a leading platform that brings together developers, code, and tools to enable collaborative software development. It offers a comprehensive suite of features including AI-powered code creation with GitHub Copilot, workflow automation through GitHub Actions, instant cloud-based development environments via ...",
+        "accent": "#5FED83",
+        "colors": [
+          {
+            "hex": "#5FED83",
+            "name": "Grotesque Green",
+            "source": "site"
+          },
+          {
+            "hex": "#1E2327",
+            "name": "Noble Black",
+            "source": "site"
+          },
+          {
+            "hex": "#6A6A6D",
+            "name": "Liberty Bell Grey",
+            "source": "logo"
+          },
+          {
+            "hex": "#EBEAEA",
+            "name": "Plaster",
+            "source": "logo"
+          }
+        ],
+        "logoUrl": "https://media.brand.dev/3b0c65ee-7044-4a6b-9d77-bf8c1e59e2fa.png",
+        "industries": [
+          "Technology"
+        ],
+        "employeesRange": "501 to 1000",
+        "primaryLanguage": "english",
+        "call": {
+          "endpoint": "POST /v1/brand/retrieve",
+          "httpStatus": 200,
+          "latencyMs": 401,
+          "creditsConsumed": 10,
+          "creditsRemaining": 99512,
+          "requestId": "4aad2361-262d-45e2-8f3c-b19ea546591b",
+          "cacheStatus": "hit"
+        }
+      },
+      "map": {
+        "ok": true,
+        "error": null,
+        "urlCount": 100,
+        "sectors": [
+          {
+            "name": "/customer-stories",
+            "count": 94,
+            "sample": {
+              "url": "https://github.com/customer-stories",
+              "title": "Customer stories"
+            }
+          },
+          {
+            "name": "/about",
+            "count": 5,
+            "sample": {
+              "url": "https://github.com/about",
+              "title": "About GitHub"
+            }
+          },
+          {
+            "name": "/",
+            "count": 1,
+            "sample": {
+              "url": "https://github.com",
+              "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub"
+            }
+          }
+        ],
+        "sample": [
+          {
+            "url": "https://github.com",
+            "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub"
+          },
+          {
+            "url": "https://github.com/about",
+            "title": "About GitHub"
+          },
+          {
+            "url": "https://github.com/about/diversity",
+            "title": "Global Diversity, Inclusion, and Belonging at GitHub"
+          },
+          {
+            "url": "https://github.com/about/diversity/report",
+            "title": "Diversity, Inclusion, & Belonging at GitHub in 2024"
+          },
+          {
+            "url": "https://github.com/about/leadership",
+            "title": "Leadership · GitHub"
+          },
+          {
+            "url": "https://github.com/about/press",
+            "title": "Press"
+          },
+          {
+            "url": "https://github.com/customer-stories",
+            "title": "Customer stories"
+          },
+          {
+            "url": "https://github.com/customer-stories/3m",
+            "title": "How 3M uses GitHub"
+          },
+          {
+            "url": "https://github.com/customer-stories/accenture",
+            "title": "How Accenture uses GitHub"
+          },
+          {
+            "url": "https://github.com/customer-stories/adeo",
+            "title": "How ADEO uses GitHub"
+          },
+          {
+            "url": "https://github.com/customer-stories/adobe",
+            "title": "How Adobe uses GitHub"
+          },
+          {
+            "url": "https://github.com/customer-stories/aevi",
+            "title": "How Aevi uses GitHub"
+          }
+        ],
+        "call": {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 510,
+          "creditsConsumed": 1,
+          "creditsRemaining": 99521,
+          "requestId": "dfcf305d-b333-442d-baa3-1d932eccab25",
+          "cacheStatus": null
+        }
+      },
+      "pages": [
+        {
+          "url": "https://github.com/",
+          "kind": "home",
+          "ok": true,
+          "error": null,
+          "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub",
+          "htmlChars": 573566,
+          "markdownChars": 15086,
+          "markdownTokensEst": 3772,
+          "compressionRatio": 0.0263,
+          "jsonLdBlocks": 0,
+          "headingCount": 29,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 702,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99511,
+            "requestId": "9e41d372-be68-4181-9eb3-fdd41eb337d0",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://github.com/customer-stories",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Customer stories",
+          "htmlChars": 322733,
+          "markdownChars": 21541,
+          "markdownTokensEst": 5385,
+          "compressionRatio": 0.0667,
+          "jsonLdBlocks": 0,
+          "headingCount": 29,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 635,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99511,
+            "requestId": "7f5e0bbf-8d2e-4dc0-9d03-51234a047906",
+            "cacheStatus": "hit"
+          }
+        },
+        {
+          "url": "https://github.com/about",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "About GitHub",
+          "htmlChars": 258928,
+          "markdownChars": 9725,
+          "markdownTokensEst": 2431,
+          "compressionRatio": 0.0376,
+          "jsonLdBlocks": 0,
+          "headingCount": 22,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 496,
+            "creditsConsumed": 1,
+            "creditsRemaining": 99511,
+            "requestId": "cdcbb697-e73a-44a2-b585-4ae0469ec28c",
+            "cacheStatus": "hit"
+          }
+        }
+      ],
+      "totals": {
+        "apiCalls": 5,
+        "creditsConsumed": 14,
+        "creditsRemaining": 99511,
+        "wallMs": 2194,
+        "urlsDiscovered": 100,
+        "pagesOk": 3,
+        "pagesTotal": 3,
+        "htmlChars": 1155227,
+        "markdownChars": 46352,
+        "compressionRatio": 0.0401
+      }
+    }
+  }
+}
