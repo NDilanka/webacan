@@ -3,7 +3,7 @@ import FactoryApp from '@/components/FactoryApp';
 import { normalizeDomain, validatePublicDomain } from '@/lib/domain';
 import { OG_HEIGHT, OG_WIDTH } from '@/lib/og-card';
 
-const DEFAULT_TITLE = 'WebAcan · Live agent factory map of any website';
+const DEFAULT_TITLE = 'WebAcan · Live agent factory map of public websites';
 const DEFAULT_DESCRIPTION =
   'Point WebAcan at any public website and see its agent factory: URLs mapped, pages turned into Markdown, and an AX grade. Powered by Context.dev.';
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     url: `/api/og?domain=${encodeURIComponent(named ? domain : '')}`,
     width: OG_WIDTH,
     height: OG_HEIGHT,
-    alt: named ? `WebAcan factory map of ${domain}` : 'WebAcan: build an agent factory map of any website',
+    alt: named ? `WebAcan factory map of ${domain}` : 'WebAcan: build an agent factory map of a public website',
   };
   return {
     title,

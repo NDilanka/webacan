@@ -39,8 +39,19 @@ export function groupSectors(urls: MapUrl[], limit = 6): SectorSummary[] {
     .slice(0, limit);
 }
 
-/** The sector of a same-site, non-home page that may be sampled, or null. */
-function sampleSector(url: string, domain: string, skipLegal: boolean): string | null {
+/** A path is legal when any of its segments names a terms or policy page, such as `/atlas/legal`. */
+export function isLegalPath(pathname: string): boolean {
+  return pathname.split('/').filter(Boolean).some((segment) => isLegalSector(`/${segment}`));
+}
+
+interface SampleCandidate {
+  url: string;
+  sector: string;
+  legal: boolean;
+}
+
+/** A same-site, non-home page that may be sampled, or null. */
+function sampleCandidate(url: string, domain: string): SampleCandidate | null {
   let parsed: URL;
   try {
     parsed = new URL(url);
@@ -50,14 +61,13 @@ function sampleSector(url: string, domain: string, skipLegal: boolean): string |
   const host = parsed.hostname;
   const sameSite = host === domain || host === `www.${domain}` || host.endsWith(`.${domain}`);
   if (!sameSite || parsed.pathname === '/' || NON_PAGE.test(parsed.pathname)) return null;
-  const sector = sectorOf(parsed.pathname);
-  if (skipLegal && isLegalSector(sector)) return null;
-  return sector;
+  return { url, sector: sectorOf(parsed.pathname), legal: isLegalPath(parsed.pathname) };
 }
 
 /**
  * Picks up to `count` pages, one per sector per round, largest sectors first.
- * When at least two non-legal sectors exist, legal sectors are skipped so terms pages cannot dominate.
+ * When pages outside legal paths exist in at least two sectors, legal pages are skipped so terms pages cannot dominate.
+ * Otherwise legal pages are sampled, since they are all the map offers.
  */
 export function pickSamplePages(
   domain: string,
@@ -65,13 +75,16 @@ export function pickSamplePages(
   sectors: SectorSummary[],
   count: number
 ): string[] {
-  const skipLegal = sectors.filter((sector) => !isLegalSector(sector.name)).length >= 2;
+  const candidates = urls.flatMap((item) => {
+    const candidate = sampleCandidate(item.url, domain);
+    return candidate ? [candidate] : [];
+  });
+  const skipLegal = new Set(candidates.filter((c) => !c.legal).map((c) => c.sector)).size >= 2;
   const queues = new Map<string, string[]>();
-  for (const item of urls) {
-    const sector = sampleSector(item.url, domain, skipLegal);
-    if (sector === null) continue;
+  for (const { url, sector, legal } of candidates) {
+    if (skipLegal && legal) continue;
     const queue = queues.get(sector) ?? [];
-    if (!queue.includes(item.url)) queue.push(item.url);
+    if (!queue.includes(url)) queue.push(url);
     queues.set(sector, queue);
   }
   const ordered = [...sectors.map((sector) => sector.name), ...queues.keys()].filter(

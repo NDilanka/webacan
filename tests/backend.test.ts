@@ -11,6 +11,7 @@ import {
   assembleModel,
   buildFactory,
   enrichModel,
+  resampleModel,
   summarizeTotals,
   type ContextApi,
   type ModelParts,
@@ -45,7 +46,7 @@ import {
 import { CREDIT_CAP, CREDIT_RESERVE, liveBudgetProblem, RATE_MAX_LIVE_BUILDS, RATE_WINDOW_S } from '../src/lib/limits';
 import { PRESET_ORDER } from '../src/lib/presets-list';
 import { publicEvent, publicModel, replayEvents, stripCreditsRemaining, toGalleryEntry } from '../src/lib/public';
-import { groupSectors, isLegalSector, pickSamplePages, sectorOf, type MapUrl } from '../src/lib/sectors';
+import { groupSectors, isLegalPath, isLegalSector, pickSamplePages, sectorOf, type MapUrl } from '../src/lib/sectors';
 import { HostError, isPrivateAddress, resolvePublicHost, type LookupFn } from '../src/lib/ssrf';
 import { CACHE_TTL_SECONDS, createMemoryStore, createUpstashStore, GALLERY_KEEP, type Store } from '../src/lib/store';
 import { encodeEvent } from '../src/lib/sse';
@@ -680,6 +681,38 @@ describe('sampling', () => {
       'https://acme.com/legal/privacy',
     ]);
   });
+
+  it('treats a legal segment anywhere in the path as legal', () => {
+    assert.equal(isLegalPath('/atlas/legal'), true);
+    assert.equal(isLegalPath('/connect-account/legal/terms'), true);
+    assert.equal(isLegalPath('/atlas/pricing'), false);
+    assert.equal(isLegalPath('/legalese/pricing'), false);
+  });
+
+  it('skips legal pages in any sector once two sectors have other pages', () => {
+    const urls: MapUrl[] = [
+      { url: 'https://acme.com/atlas/legal', title: null },
+      { url: 'https://acme.com/climate/legal', title: null },
+      { url: 'https://acme.com/docs', title: null },
+      { url: 'https://acme.com/pricing', title: null },
+    ];
+    assert.deepEqual(pickSamplePages('acme.com', urls, groupSectors(urls), 2), [
+      'https://acme.com/docs',
+      'https://acme.com/pricing',
+    ]);
+  });
+
+  it('samples legal pages from several sectors when no other page exists', () => {
+    const urls: MapUrl[] = [
+      { url: 'https://acme.com/atlas/legal', title: null },
+      { url: 'https://acme.com/climate/legal', title: null },
+      { url: 'https://acme.com/legal/terms', title: null },
+    ];
+    assert.deepEqual(pickSamplePages('acme.com', urls, groupSectors(urls), 2), [
+      'https://acme.com/atlas/legal',
+      'https://acme.com/climate/legal',
+    ]);
+  });
 });
 
 describe('AX scoring', () => {
@@ -848,6 +881,63 @@ describe('build pipeline', () => {
     assert.equal(enriched.ax.checks.find((c) => c.id === 'llms_txt')?.pass, false);
     assert.equal(enriched.totals.creditsConsumed, model.totals.creditsConsumed);
     assert.deepEqual(enriched.pages.map((p) => p.call), model.pages.map((p) => p.call));
+  });
+
+  it('re-samples a stored model with one map call and two scrapes, keeping brand and home', async () => {
+    const stored = modelFixture('acme.com', {
+      pages: [
+        pageFixture('https://acme.com/', { kind: 'home' }),
+        pageFixture('https://acme.com/legal/terms'),
+        pageFixture('https://acme.com/pricing'),
+      ],
+    });
+    assert.equal(stored.totals.creditsConsumed, 14);
+    const context = fakeContext();
+    const resampled = await resampleModel(stored, { api: context.api, probes: fakeProbes(), lookup: publicLookup });
+    assert.deepEqual(context.calls.filter((c) => c.startsWith('map')), ['map acme.com 100']);
+    assert.equal(context.calls.filter((c) => c.startsWith('brand')).length, 0);
+    assert.deepEqual(context.calls.filter((c) => c.startsWith('scrape')), [
+      'scrape https://acme.com/docs',
+      'scrape https://acme.com/pricing',
+    ]);
+    assert.deepEqual(resampled.pages.map((p) => p.url), [
+      'https://acme.com/',
+      'https://acme.com/docs',
+      'https://acme.com/pricing',
+    ]);
+    assert.equal(resampled.pages.some((p) => p.url.includes('/legal')), false);
+    assert.deepEqual(resampled.brand, stored.brand);
+    assert.deepEqual(resampled.pages[0]?.call, stored.pages[0]?.call);
+    assert.equal(resampled.retiredCalls?.length, 3);
+    assert.equal(resampled.totals.apiCalls, 8);
+    assert.equal(resampled.totals.creditsConsumed, 17);
+    assert.equal(resampled.totals.creditsConsumed - stored.totals.creditsConsumed, 3);
+    assert.equal(resampled.totals.partialFailure, false);
+  });
+
+  it('keeps the retired spend of a re-sampled model through enrichment', async () => {
+    const stored = modelFixture('acme.com');
+    const context = fakeContext();
+    const resampled = await resampleModel(stored, { api: context.api, probes: fakeProbes(), lookup: publicLookup });
+    const enriched = await enrichModel(resampled, { probes: fakeProbes(), lookup: publicLookup });
+    assert.equal(enriched.totals.creditsConsumed, resampled.totals.creditsConsumed);
+    assert.equal(enriched.totals.apiCalls, resampled.totals.apiCalls);
+    assert.deepEqual(enriched.retiredCalls, resampled.retiredCalls);
+  });
+
+  it('refuses to re-sample when the map call fails, and leaves the stored sample alone', async () => {
+    const stored = modelFixture('acme.com');
+    const context = fakeContext();
+    const failingMap: ContextApi = {
+      ...context.api,
+      callMap: async () => ({ ok: false, error: TIMEOUT_MESSAGE, call: emptyCall('GET /v1/web/urls') }),
+    };
+    await assert.rejects(
+      resampleModel(stored, { api: failingMap, probes: fakeProbes(), lookup: publicLookup }),
+      /map failed/
+    );
+    assert.equal(context.calls.length, 0);
+    assert.equal(stored.retiredCalls?.length ?? 0, 0);
   });
 });
 

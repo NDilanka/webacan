@@ -2,7 +2,7 @@
   "name": "webacan",
   "version": "0.1.0",
   "private": true,
-  "description": "WebAcan: a live agent factory map of any website, built from real Context.dev API responses.",
+  "description": "WebAcan: a live agent factory map of public websites, built from real Context.dev API responses.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -3,7 +3,7 @@ export const PRESET_ORDER = [
   'posthog.com',
   'linear.app',
   'g2.com',
-  'stripe.com',
+  'cursor.com',
   'anthropic.com',
   'vercel.com',
   'context.dev',

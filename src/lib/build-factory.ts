@@ -166,15 +166,16 @@ function summarizePage(result: ApiResult, url: string, kind: 'home' | 'sample'):
   };
 }
 
-/** Totals across every Context.dev call and page. Balances stay internal; the public view nulls them. */
+/** Totals across every Context.dev call and page, including calls retired by a re-sample. Balances stay internal; the public view nulls them. */
 export function summarizeTotals(input: {
   map: MapSummary;
   brand: BrandSummary;
   pages: PageSummary[];
   wallMs: number;
+  retired?: CallMeta[];
 }): FactoryTotals {
-  const { map, brand, pages, wallMs } = input;
-  const calls: CallMeta[] = [map.call, brand.call, ...pages.map((p) => p.call)];
+  const { map, brand, pages, wallMs, retired = [] } = input;
+  const calls: CallMeta[] = [map.call, brand.call, ...pages.map((p) => p.call), ...retired];
   const okPages = pages.filter((p) => p.ok);
   const htmlChars = okPages.reduce((sum, p) => sum + p.htmlChars, 0);
   const markdownChars = okPages.reduce((sum, p) => sum + p.markdownChars, 0);
@@ -212,11 +213,13 @@ export interface ModelParts {
   pages: PageSummary[];
   siteProbes: SiteProbes;
   wallMs: number;
+  retiredCalls?: CallMeta[];
 }
 
 /** Derives tags, the AX report and totals from the raw parts, so builds and enrichment share one path. */
 export function assembleModel(parts: ModelParts): FactoryModel {
   const pages = parts.pages.map((page) => ({ ...page, tags: tagPage({ ...page, tags: [] }) }));
+  const retiredCalls = parts.retiredCalls ?? [];
   return {
     schema: 'webacan.factory.v2',
     domain: parts.domain,
@@ -229,7 +232,14 @@ export function assembleModel(parts: ModelParts): FactoryModel {
     pages,
     siteProbes: parts.siteProbes,
     ax: computeAxReport(pages, parts.siteProbes),
-    totals: summarizeTotals({ map: parts.map, brand: parts.brand, pages, wallMs: parts.wallMs }),
+    totals: summarizeTotals({
+      map: parts.map,
+      brand: parts.brand,
+      pages,
+      wallMs: parts.wallMs,
+      retired: retiredCalls,
+    }),
+    retiredCalls,
   };
 }
 
@@ -300,6 +310,49 @@ export async function buildFactory(
   });
 }
 
+/**
+ * Re-picks the sample pages of a stored model with the current sector rules. Makes one map call and
+ * SAMPLE_PAGES scrapes. The brand record and home page are kept, so no brand credits are spent again.
+ * Calls for the replaced map and samples move to `retiredCalls`, so the model's spend stays cumulative.
+ */
+export async function resampleModel(
+  model: FactoryModel,
+  deps: { api?: Partial<ContextApi>; probes?: Partial<ProbeApi>; lookup?: LookupFn } = {}
+): Promise<FactoryModel> {
+  const started = performance.now();
+  const run: Run = {
+    api: { ...liveApi, ...deps.api },
+    probes: { ...liveProbes, ...deps.probes },
+    probeOptions: { lookup: deps.lookup },
+    emit: () => undefined,
+  };
+
+  const mapped = summarizeMap(await run.api.callMap(model.domain, MAP_LINKS));
+  if (!mapped.summary.ok) throw new Error(`map failed: ${mapped.summary.error}`);
+  const samples = pickSamplePages(model.domain, mapped.urls, mapped.summary.sectors, SAMPLE_PAGES);
+  if (samples.length === 0) throw new Error(`no sample pages found for ${model.domain}`);
+
+  const sampled = await Promise.all(samples.map((url) => scrapePage(url, 'sample', run)));
+  const retiredCalls = [
+    ...(model.retiredCalls ?? []),
+    model.map.call,
+    ...model.pages.filter((page) => page.kind === 'sample').map((page) => page.call),
+  ];
+  return assembleModel({
+    domain: model.domain,
+    source: model.source,
+    builtAt: new Date().toISOString(),
+    cacheStatus: model.cacheStatus,
+    gate: model.gate,
+    brand: model.brand,
+    map: mapped.summary,
+    pages: [...model.pages.filter((page) => page.kind === 'home'), ...sampled],
+    siteProbes: model.siteProbes,
+    wallMs: Math.round(performance.now() - started),
+    retiredCalls,
+  });
+}
+
 /** Re-runs the free probes on an existing model. Makes no Context.dev calls and spends no credits. */
 export async function enrichModel(
   model: FactoryModel,
@@ -324,5 +377,6 @@ export async function enrichModel(
     pages,
     siteProbes,
     wallMs: model.totals.wallMs,
+    retiredCalls: model.retiredCalls,
   });
 }

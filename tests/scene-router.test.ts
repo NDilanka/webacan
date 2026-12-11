@@ -6,7 +6,6 @@ import type { FactoryModel, PresetFile } from '../src/lib/types';
 import {
   applyEvent,
   buildScene,
-  contentShare,
   footprintOf,
   medianContentShare,
   sourceFromModel,
@@ -120,17 +119,17 @@ describe('preset scenes', () => {
 });
 
 describe('page metrics', () => {
-  it('puts the stripe.com median content share near 6.1%', () => {
-    const { value, n } = medianContentShare(modelFor('stripe.com').pages);
+  it('puts the cursor.com median content share near 3.1%', () => {
+    const { value, n } = medianContentShare(modelFor('cursor.com').pages);
     assert.ok(n > 0);
-    assert.ok(value !== null && Math.abs(value - 0.0613) < 0.0005, `got ${value}`);
+    assert.ok(value !== null && Math.abs(value - 0.0311) < 0.0005, `got ${value}`);
   });
 
-  it('tags the stripe.com /atlas/legal page as text-heavy', () => {
-    const legal = modelFor('stripe.com').pages.find((page) => page.url.includes('/atlas/legal'));
-    assert.ok(legal, 'stripe.com has no /atlas/legal page');
-    assert.ok(Math.abs((contentShare(legal) ?? 0) - 0.7335) < 0.001);
-    assert.ok(uiTags(legal, legal.probe ?? null).includes('text-heavy'));
+  it('tags a page as text-heavy only above a quarter content share', () => {
+    const base = modelFor('cursor.com').pages[0];
+    const withShare = (markdownChars: number) => ({ ...base, htmlChars: 1000, markdownChars, compressionRatio: null });
+    assert.deepEqual(uiTags(withShare(250), null).filter((tag) => tag === 'text-heavy'), []);
+    assert.ok(uiTags(withShare(260), null).includes('text-heavy'));
   });
 
   it('reports no median when there are no pages', () => {
@@ -166,7 +165,7 @@ describe('finish and camera', () => {
   });
 
   it('draws every camera, finish and label setting without a DOM', () => {
-    const scene = sceneFor('stripe.com');
+    const scene = sceneFor('cursor.com');
     for (const finish of FINISHES) {
       for (const camera of CAMERAS) {
         for (const labels of [true, false]) {

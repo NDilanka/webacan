@@ -139,6 +139,7 @@ export default function FactoryApp() {
     if (problem) return problem;
     if (other === model.domain) return 'Pick a different site to compare with.';
     writeUrl(model.domain, other);
+    setNotice(null);
     setVersus([model.domain, other]);
     return null;
   };
@@ -174,7 +175,7 @@ export default function FactoryApp() {
       <header className="topbar">
         <div>
           <h1>WebAcan</h1>
-          <p className="sub">Live Agent Factory Map of Any Website, built from Context.dev API responses</p>
+          <p className="sub">Live Agent Factory Map of Public Websites, built from Context.dev API responses</p>
         </div>
         <form
           className="build"

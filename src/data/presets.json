@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-10T23:29:55.724Z",
+  "generatedAt": "2026-12-11T03:50:28.073Z",
   "order": [
     "posthog.com",
     "linear.app",
     "g2.com",
-    "stripe.com",
+    "cursor.com",
     "anthropic.com",
     "vercel.com",
     "context.dev",
@@ -185,7 +185,7 @@
             "rawBytes": 1843525,
             "rawVisibleChars": 7355,
             "rawBlocked": false,
-            "rawLatencyMs": 4644,
+            "rawLatencyMs": 3696,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
@@ -219,7 +219,7 @@
             "rawBytes": 1542201,
             "rawVisibleChars": 18972,
             "rawBlocked": false,
-            "rawLatencyMs": 4275,
+            "rawLatencyMs": 4184,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
@@ -253,7 +253,7 @@
             "rawBytes": 1517569,
             "rawVisibleChars": 5194,
             "rawBlocked": false,
-            "rawLatencyMs": 4577,
+            "rawLatencyMs": 4299,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
@@ -337,7 +337,8 @@
         "medianCompressionRatio": 0.007,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     },
     "linear.app": {
       "schema": "webacan.factory.v2",
@@ -545,7 +546,7 @@
             "rawBytes": 775860,
             "rawVisibleChars": 4724,
             "rawBlocked": false,
-            "rawLatencyMs": 879,
+            "rawLatencyMs": 1372,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -579,10 +580,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 805589,
+            "rawBytes": 804180,
             "rawVisibleChars": 6831,
             "rawBlocked": false,
-            "rawLatencyMs": 2322,
+            "rawLatencyMs": 1177,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -615,10 +616,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 435105,
+            "rawBytes": 435389,
             "rawVisibleChars": 4415,
             "rawBlocked": false,
-            "rawLatencyMs": 2147,
+            "rawLatencyMs": 941,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -705,7 +706,8 @@
         "medianCompressionRatio": 0.0147,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     },
     "g2.com": {
       "schema": "webacan.factory.v2",
@@ -875,7 +877,7 @@
             "rawBytes": 1880,
             "rawVisibleChars": 50,
             "rawBlocked": true,
-            "rawLatencyMs": 400,
+            "rawLatencyMs": 360,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html;charset=utf-8",
@@ -911,7 +913,7 @@
             "rawBytes": 1880,
             "rawVisibleChars": 50,
             "rawBlocked": true,
-            "rawLatencyMs": 310,
+            "rawLatencyMs": 229,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html;charset=utf-8",
@@ -947,7 +949,7 @@
             "rawBytes": 1880,
             "rawVisibleChars": 50,
             "rawBlocked": true,
-            "rawLatencyMs": 355,
+            "rawLatencyMs": 252,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html;charset=utf-8",
@@ -1033,61 +1035,70 @@
         "failureReasons": [
           "home https://g2.com/: Context.dev did not respond within 15 s."
         ]
-      }
+      },
+      "retiredCalls": []
     },
-    "stripe.com": {
+    "cursor.com": {
       "schema": "webacan.factory.v2",
-      "domain": "stripe.com",
+      "domain": "cursor.com",
       "source": "preset",
-      "builtAt": "2026-12-10T18:52:48.949Z",
+      "builtAt": "2026-12-11T03:50:16.426Z",
       "cacheStatus": "PRESET",
       "gate": {
         "ok": true,
         "addresses": [
-          "198.202.176.161",
-          "198.137.150.161"
+          "76.76.21.21"
         ],
         "error": null,
-        "latencyMs": 115
+        "latencyMs": 28
       },
       "brand": {
         "ok": true,
         "error": null,
-        "title": "Stripe",
-        "slogan": "Financial infrastructure to grow your revenue.",
-        "description": "Stripe is a financial services platform providing financial infrastructure and tools for businesses of all sizes. It helps companies accept and optimize payments online and in person, build flexible billing models, manage money movement, and create card-issuing programs. Its offerings also include fraud prevention, ...",
-        "accent": "#533AFD",
+        "title": "Cursor",
+        "slogan": "Coding agent for building ambitious software",
+        "description": "Cursor is a coding agent platform that helps developers and teams build software with AI. Its desktop editor, command-line tools, and cloud agents can understand codebases, plan and carry out development tasks, generate and review code, and help test and deploy projects. Cursor also offers features for collaboration...",
+        "accent": "#F54E00",
         "colors": [
           {
-            "hex": "#533AFD",
-            "name": "Meteor Shower",
+            "hex": "#F54E00",
+            "name": "Tangelo",
             "source": "site"
           },
           {
-            "hex": "#A494FC",
-            "name": "Cobalite",
+            "hex": "#000000",
+            "name": "Black",
+            "source": "site"
+          },
+          {
+            "hex": "#F7F7F4",
+            "name": "Ultra Pure White",
+            "source": "site"
+          },
+          {
+            "hex": "#7C7C7C",
+            "name": "Namara Grey",
             "source": "logo"
           },
           {
-            "hex": "#040404",
-            "name": "Armor Wash",
+            "hex": "#272720",
+            "name": "Maire",
             "source": "logo"
           }
         ],
-        "logoUrl": "https://media.brand.dev/f61f9247-563f-4c87-8a96-bfef9238a35a.svg",
+        "logoUrl": "https://media.brand.dev/cdb5e141-2457-4502-861b-571da4314022.svg",
         "industries": [
-          "Finance",
           "Technology"
         ],
-        "employeesRange": "5001 to 10000",
+        "employeesRange": "501 to 1000",
         "primaryLanguage": "english",
         "call": {
           "endpoint": "POST /v1/brand/retrieve",
           "httpStatus": 200,
-          "latencyMs": 1052,
+          "latencyMs": 2601,
           "creditsConsumed": 10,
           "creditsRemaining": null,
-          "requestId": "0b0e58a0-7f8a-42c6-957c-cdb835a76031",
+          "requestId": "142e8e17-0c48-4141-ae64-6508b8cea014",
           "cacheStatus": "hit"
         }
       },
@@ -1097,227 +1108,225 @@
         "urlCount": 100,
         "sectors": [
           {
-            "name": "/legal",
-            "count": 95,
+            "name": "/blog",
+            "count": 32,
             "sample": {
-              "url": "https://stripe.com/legal",
-              "title": "Legal"
+              "url": "https://cursor.com/blog",
+              "title": "Blog · Cursor"
             }
           },
           {
-            "name": "/atlas",
-            "count": 1,
+            "name": "/workflows",
+            "count": 16,
             "sample": {
-              "url": "https://stripe.com/atlas/legal",
-              "title": "Stripe Atlas Terms of Service"
+              "url": "https://cursor.com/workflows/autonomous-agents",
+              "title": "Cursor · Autonomous Agents: the AI software factory"
             }
           },
           {
-            "name": "/climate",
-            "count": 1,
+            "name": "/terms",
+            "count": 7,
             "sample": {
-              "url": "https://stripe.com/climate/legal",
-              "title": "Stripe Services Agreement—Service Terms"
+              "url": "https://cursor.com/terms/dpa",
+              "title": "Cursor · Data Processing Addendum"
             }
           },
           {
-            "name": "/connect",
-            "count": 1,
+            "name": "/download",
+            "count": 2,
             "sample": {
-              "url": "https://stripe.com/connect/legal",
-              "title": "Stripe Services Agreement—Service Terms"
+              "url": "https://cursor.com/download",
+              "title": "Cursor · Download"
             }
           },
           {
-            "name": "/connect-account",
+            "name": "/",
             "count": 1,
             "sample": {
-              "url": "https://stripe.com/connect-account/legal",
-              "title": "Stripe Connected Account Agreement"
+              "url": "https://cursor.com",
+              "title": "AI Coding Agent for Building Ambitious Software | Cursor"
             }
           },
           {
-            "name": "/ssa",
+            "name": "/abuse",
             "count": 1,
             "sample": {
-              "url": "https://stripe.com/ssa",
-              "title": "Stripe Services Agreement—General Terms"
+              "url": "https://cursor.com/abuse",
+              "title": "Report Abuse | Cursor - The best way to code with AI"
             }
           }
         ],
         "sample": [
           {
-            "url": "https://stripe.com/legal",
-            "title": "Legal"
+            "url": "https://cursor.com",
+            "title": "AI Coding Agent for Building Ambitious Software | Cursor"
           },
           {
-            "url": "https://stripe.com/legal/ssa",
-            "title": "Stripe Services Agreement—General Terms"
+            "url": "https://cursor.com/pricing",
+            "title": "Pricing | Grok"
           },
           {
-            "url": "https://stripe.com/ssa",
-            "title": "Stripe Services Agreement—General Terms"
+            "url": "https://cursor.com/download",
+            "title": "Cursor · Download"
           },
           {
-            "url": "https://stripe.com/climate/legal",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://cursor.com/download/bot",
+            "title": "Cursor · Download Grok Bot"
           },
           {
-            "url": "https://stripe.com/connect/legal",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://cursor.com/product",
+            "title": "Cursor — Build Software with AI Agents"
           },
           {
-            "url": "https://stripe.com/connect-account/legal",
-            "title": "Stripe Connected Account Agreement"
+            "url": "https://cursor.com/tab",
+            "title": "Cursor · Tab"
           },
           {
-            "url": "https://stripe.com/legal/connect",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://cursor.com/bugbot",
+            "title": "AI Code Review Built for Production | Bugbot by Cursor"
           },
           {
-            "url": "https://stripe.com/legal/connect-account",
-            "title": "Stripe Connected Account Agreement"
+            "url": "https://cursor.com/cli",
+            "title": "Cursor CLI — Run Agents in Terminal, GitHub Actions and Automations & Scripts"
           },
           {
-            "url": "https://stripe.com/legal/vault-and-forward",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://cursor.com/cloud",
+            "title": "Cursor · Cloud Agents"
           },
           {
-            "url": "https://stripe.com/legal/data-pipeline",
-            "title": "Stripe Services Agreement—Service Terms"
+            "url": "https://cursor.com/mobile",
+            "title": "Cursor · Mobile"
           },
           {
-            "url": "https://stripe.com/atlas/legal",
-            "title": "Stripe Atlas Terms of Service"
+            "url": "https://cursor.com/composer",
+            "title": "Fast Agentic Coding Model with Low Token Cost | Composer"
           },
           {
-            "url": "https://stripe.com/legal/bank-accounts-for-platforms",
-            "title": "Stripe Treasury for Platforms: Bank Accounts - Platform"
+            "url": "https://cursor.com/grok",
+            "title": "Grok 4.7 for Agentic Coding and Knowledge Work"
           }
         ],
         "call": {
           "endpoint": "GET /v1/web/urls",
           "httpStatus": 200,
-          "latencyMs": 2555,
+          "latencyMs": 2776,
           "creditsConsumed": 1,
           "creditsRemaining": null,
-          "requestId": "4374477a-fa0e-4a1f-98f6-90469ed6b82e",
+          "requestId": "8224019f-75da-4ac0-a3a0-bdaccdee595e",
           "cacheStatus": null
         }
       },
       "pages": [
         {
-          "url": "https://stripe.com/",
+          "url": "https://cursor.com/",
           "kind": "home",
           "ok": true,
           "error": null,
-          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
-          "htmlChars": 766319,
-          "markdownChars": 22419,
-          "markdownTokensEst": 5605,
-          "compressionRatio": 0.0293,
-          "jsonLdBlocks": 1,
-          "headingCount": 55,
+          "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+          "htmlChars": 272848,
+          "markdownChars": 7826,
+          "markdownTokensEst": 1957,
+          "compressionRatio": 0.0287,
+          "jsonLdBlocks": 2,
+          "headingCount": 21,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 1216,
+            "latencyMs": 2599,
             "creditsConsumed": 1,
             "creditsRemaining": null,
-            "requestId": "d25b4f07-75e8-4c2e-9129-ba3175e8f38d",
+            "requestId": "f2bb072f-015a-4507-b81a-b430721f810d",
             "cacheStatus": "hit"
           },
+          "tags": [],
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 669011,
-            "rawVisibleChars": 13810,
+            "rawBytes": 252540,
+            "rawVisibleChars": 4339,
             "rawBlocked": false,
-            "rawLatencyMs": 1219,
+            "rawLatencyMs": 1731,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 669003
-          },
-          "tags": []
+            "markdownNegotiatedBytes": 249207
+          }
         },
         {
-          "url": "https://stripe.com/legal",
+          "url": "https://cursor.com/blog",
           "kind": "sample",
           "ok": true,
           "error": null,
-          "title": "Legal",
-          "htmlChars": 155633,
-          "markdownChars": 9535,
-          "markdownTokensEst": 2384,
-          "compressionRatio": 0.0613,
-          "jsonLdBlocks": 0,
-          "headingCount": 1,
+          "title": "Blog · Cursor",
+          "htmlChars": 289660,
+          "markdownChars": 9008,
+          "markdownTokensEst": 2252,
+          "compressionRatio": 0.0311,
+          "jsonLdBlocks": 3,
+          "headingCount": 11,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 3836,
+            "latencyMs": 458,
             "creditsConsumed": 1,
             "creditsRemaining": null,
-            "requestId": "04ecebd4-6fc8-4490-9d15-aa71f9dd3e36",
-            "cacheStatus": "miss"
+            "requestId": "4f8ec367-1024-4c59-ac4d-74d750b62403",
+            "cacheStatus": "hit"
           },
+          "tags": [],
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 155820,
-            "rawVisibleChars": 3175,
+            "rawBytes": 278699,
+            "rawVisibleChars": 4126,
             "rawBlocked": false,
-            "rawLatencyMs": 864,
+            "rawLatencyMs": 338,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 155820
-          },
-          "tags": []
+            "markdownNegotiatedBytes": 275861
+          }
         },
         {
-          "url": "https://stripe.com/atlas/legal",
+          "url": "https://cursor.com/workflows/autonomous-agents",
           "kind": "sample",
           "ok": true,
           "error": null,
-          "title": "Stripe Services Agreement—Service Terms",
-          "htmlChars": 907941,
-          "markdownChars": 666002,
-          "markdownTokensEst": 166501,
-          "compressionRatio": 0.7335,
-          "jsonLdBlocks": 0,
-          "headingCount": 413,
+          "title": "Cursor · Autonomous Agents: the AI software factory",
+          "htmlChars": 196248,
+          "markdownChars": 9057,
+          "markdownTokensEst": 2264,
+          "compressionRatio": 0.0462,
+          "jsonLdBlocks": 3,
+          "headingCount": 16,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 2287,
+            "latencyMs": 812,
             "creditsConsumed": 1,
             "creditsRemaining": null,
-            "requestId": "b2ec2c45-cd6b-4b43-b3b4-ade6887fb731",
+            "requestId": "ca7de830-b829-4e6f-ae34-4ab49837d198",
             "cacheStatus": "miss"
           },
+          "tags": [],
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 914226,
-            "rawVisibleChars": 637669,
+            "rawBytes": 196243,
+            "rawVisibleChars": 5096,
             "rawBlocked": false,
-            "rawLatencyMs": 2035,
+            "rawLatencyMs": 1004,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 914226
-          },
-          "tags": [
-            "text-heavy"
-          ]
+            "markdownNegotiatedBytes": 193636
+          }
         }
       ],
       "siteProbes": {
         "llmsTxt": {
           "ok": true,
           "status": 200,
-          "url": "https://stripe.com/llms.txt",
-          "linkCount": 307,
-          "chars": 69769
+          "url": "https://cursor.com/llms.txt",
+          "linkCount": 597,
+          "chars": 69465
         },
         "robotsTxt": {
           "ok": true,
@@ -1327,9 +1336,9 @@
       },
       "ax": {
         "grade": "C",
-        "score": 63,
+        "score": 64,
         "sampleSize": 3,
-        "headline": "3 of 3 pages answer plain fetches; markdown is 6.1% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
+        "headline": "3 of 3 pages answer plain fetches; markdown is 3.1% of HTML at the median; 0 of 3 serve markdown on request; /llms.txt is published.",
         "checks": [
           {
             "id": "raw_access",
@@ -1343,8 +1352,8 @@
             "id": "content_share",
             "label": "Content share of HTML",
             "pass": false,
-            "detail": "Markdown is 6.1% of HTML size at the median page.",
-            "points": 8,
+            "detail": "Markdown is 3.1% of HTML size at the median page.",
+            "points": 4,
             "maxPoints": 25
           },
           {
@@ -1359,7 +1368,7 @@
             "id": "llms_txt",
             "label": "Publishes /llms.txt",
             "pass": true,
-            "detail": "/llms.txt lists 307 links.",
+            "detail": "/llms.txt lists 597 links.",
             "points": 15,
             "maxPoints": 15
           },
@@ -1367,8 +1376,8 @@
             "id": "structure",
             "label": "Structured for machines",
             "pass": true,
-            "detail": "2 of 3 sampled pages have JSON-LD or at least three headings.",
-            "points": 10,
+            "detail": "3 of 3 sampled pages have JSON-LD or at least three headings.",
+            "points": 15,
             "maxPoints": 15
           }
         ]
@@ -1377,23 +1386,24 @@
         "apiCalls": 5,
         "creditsConsumed": 14,
         "creditsRemaining": null,
-        "wallMs": 6855,
+        "wallMs": 4223,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
-        "htmlChars": 1829893,
-        "markdownChars": 697956,
-        "compressionRatio": 0.3814,
-        "medianCompressionRatio": 0.0613,
+        "htmlChars": 758756,
+        "markdownChars": 25891,
+        "compressionRatio": 0.0341,
+        "medianCompressionRatio": 0.0311,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     },
     "anthropic.com": {
       "schema": "webacan.factory.v2",
       "domain": "anthropic.com",
       "source": "preset",
-      "builtAt": "2026-12-10T18:52:55.914Z",
+      "builtAt": "2026-12-11T00:03:39.608Z",
       "cacheStatus": "PRESET",
       "gate": {
         "ok": true,
@@ -1550,10 +1560,10 @@
         "call": {
           "endpoint": "GET /v1/web/urls",
           "httpStatus": 200,
-          "latencyMs": 808,
+          "latencyMs": 726,
           "creditsConsumed": 1,
           "creditsRemaining": null,
-          "requestId": "4e3fa55e-5845-4db0-95a3-f440e0329931",
+          "requestId": "d87e9b02-de7b-4b9c-ad6c-f67d42385393",
           "cacheStatus": null
         }
       },
@@ -1581,48 +1591,14 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 180047,
+            "rawBytes": 180088,
             "rawVisibleChars": 2000,
             "rawBlocked": false,
-            "rawLatencyMs": 722,
+            "rawLatencyMs": 553,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 180047
-          },
-          "tags": []
-        },
-        {
-          "url": "https://www.anthropic.com/legal",
-          "kind": "sample",
-          "ok": true,
-          "error": null,
-          "title": "Legal Center",
-          "htmlChars": 257241,
-          "markdownChars": 6892,
-          "markdownTokensEst": 1723,
-          "compressionRatio": 0.0268,
-          "jsonLdBlocks": 0,
-          "headingCount": 47,
-          "call": {
-            "endpoint": "POST /v1/web/scrape",
-            "httpStatus": 200,
-            "latencyMs": 438,
-            "creditsConsumed": 1,
-            "creditsRemaining": null,
-            "requestId": "64e5bb19-3c82-4305-ab61-a1b0d774c6a8",
-            "cacheStatus": "hit"
-          },
-          "probe": {
-            "rawStatus": 200,
-            "rawBytes": 256560,
-            "rawVisibleChars": 4446,
-            "rawBlocked": false,
-            "rawLatencyMs": 1014,
-            "rawError": null,
-            "markdownNegotiated": false,
-            "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 256560
+            "markdownNegotiatedBytes": 180088
           },
           "tags": []
         },
@@ -1632,33 +1608,67 @@
           "ok": true,
           "error": null,
           "title": "Newsroom",
-          "htmlChars": 342294,
+          "htmlChars": 341877,
           "markdownChars": 27253,
           "markdownTokensEst": 6813,
-          "compressionRatio": 0.0796,
+          "compressionRatio": 0.0797,
           "jsonLdBlocks": 0,
           "headingCount": 76,
           "call": {
             "endpoint": "POST /v1/web/scrape",
             "httpStatus": 200,
-            "latencyMs": 430,
+            "latencyMs": 433,
             "creditsConsumed": 1,
             "creditsRemaining": null,
-            "requestId": "1af8a3e7-5d18-404a-bc12-fea4f84363aa",
+            "requestId": "76ed5795-1cfe-45d1-a065-87ee7e7361d2",
             "cacheStatus": "hit"
           },
+          "tags": [],
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 342117,
-            "rawVisibleChars": 15951,
+            "rawBytes": 342916,
+            "rawVisibleChars": 15911,
             "rawBlocked": false,
-            "rawLatencyMs": 1001,
+            "rawLatencyMs": 1076,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
-            "markdownNegotiatedBytes": 342117
+            "markdownNegotiatedBytes": 342873
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/events",
+          "kind": "sample",
+          "ok": true,
+          "error": null,
+          "title": "Events \\ Anthropic",
+          "htmlChars": 176710,
+          "markdownChars": 12396,
+          "markdownTokensEst": 3099,
+          "compressionRatio": 0.0701,
+          "jsonLdBlocks": 0,
+          "headingCount": 25,
+          "call": {
+            "endpoint": "POST /v1/web/scrape",
+            "httpStatus": 200,
+            "latencyMs": 658,
+            "creditsConsumed": 1,
+            "creditsRemaining": null,
+            "requestId": "f04880df-4b79-4fa2-92dc-6f05f2f6212b",
+            "cacheStatus": "miss"
           },
-          "tags": []
+          "tags": [],
+          "probe": {
+            "rawStatus": 200,
+            "rawBytes": 176760,
+            "rawVisibleChars": 6104,
+            "rawBlocked": false,
+            "rawLatencyMs": 872,
+            "rawError": null,
+            "markdownNegotiated": false,
+            "markdownContentType": "text/html; charset=utf-8",
+            "markdownNegotiatedBytes": 176760
+          }
         }
       ],
       "siteProbes": {
@@ -1667,7 +1677,7 @@
           "status": 404,
           "url": "https://anthropic.com/llms.txt",
           "linkCount": 0,
-          "chars": 84289
+          "chars": 84330
         },
         "robotsTxt": {
           "ok": true,
@@ -1676,10 +1686,10 @@
         }
       },
       "ax": {
-        "grade": "D",
-        "score": 48,
+        "grade": "C",
+        "score": 54,
         "sampleSize": 3,
-        "headline": "3 of 3 pages answer plain fetches; markdown is 2.7% of HTML at the median; 0 of 3 serve markdown on request; no /llms.txt.",
+        "headline": "3 of 3 pages answer plain fetches; markdown is 7.0% of HTML at the median; 0 of 3 serve markdown on request; no /llms.txt.",
         "checks": [
           {
             "id": "raw_access",
@@ -1693,8 +1703,8 @@
             "id": "content_share",
             "label": "Content share of HTML",
             "pass": false,
-            "detail": "Markdown is 2.7% of HTML size at the median page.",
-            "points": 3,
+            "detail": "Markdown is 7.0% of HTML size at the median page.",
+            "points": 9,
             "maxPoints": 25
           },
           {
@@ -1724,20 +1734,49 @@
         ]
       },
       "totals": {
-        "apiCalls": 5,
-        "creditsConsumed": 14,
+        "apiCalls": 8,
+        "creditsConsumed": 17,
         "creditsRemaining": null,
-        "wallMs": 1579,
+        "wallMs": 1692,
         "urlsDiscovered": 100,
         "pagesOk": 3,
         "pagesTotal": 3,
-        "htmlChars": 794911,
-        "markdownChars": 38100,
-        "compressionRatio": 0.0479,
-        "medianCompressionRatio": 0.0268,
+        "htmlChars": 713963,
+        "markdownChars": 43604,
+        "compressionRatio": 0.0611,
+        "medianCompressionRatio": 0.0701,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": [
+        {
+          "endpoint": "GET /v1/web/urls",
+          "httpStatus": 200,
+          "latencyMs": 808,
+          "creditsConsumed": 1,
+          "creditsRemaining": null,
+          "requestId": "4e3fa55e-5845-4db0-95a3-f440e0329931",
+          "cacheStatus": null
+        },
+        {
+          "endpoint": "POST /v1/web/scrape",
+          "httpStatus": 200,
+          "latencyMs": 438,
+          "creditsConsumed": 1,
+          "creditsRemaining": null,
+          "requestId": "64e5bb19-3c82-4305-ab61-a1b0d774c6a8",
+          "cacheStatus": "hit"
+        },
+        {
+          "endpoint": "POST /v1/web/scrape",
+          "httpStatus": 200,
+          "latencyMs": 430,
+          "creditsConsumed": 1,
+          "creditsRemaining": null,
+          "requestId": "1af8a3e7-5d18-404a-bc12-fea4f84363aa",
+          "cacheStatus": "hit"
+        }
+      ]
     },
     "vercel.com": {
       "schema": "webacan.factory.v2",
@@ -1940,7 +1979,7 @@
             "rawBytes": 616533,
             "rawVisibleChars": 3718,
             "rawBlocked": false,
-            "rawLatencyMs": 657,
+            "rawLatencyMs": 770,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -1973,10 +2012,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 812587,
+            "rawBytes": 813214,
             "rawVisibleChars": 4416,
             "rawBlocked": false,
-            "rawLatencyMs": 1024,
+            "rawLatencyMs": 2674,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -2012,7 +2051,7 @@
             "rawBytes": 529038,
             "rawVisibleChars": 4197,
             "rawBlocked": false,
-            "rawLatencyMs": 1022,
+            "rawLatencyMs": 1873,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -2099,7 +2138,8 @@
         "medianCompressionRatio": 0.0162,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     },
     "context.dev": {
       "schema": "webacan.factory.v2",
@@ -2301,7 +2341,7 @@
             "rawBytes": 1316168,
             "rawVisibleChars": 23405,
             "rawBlocked": false,
-            "rawLatencyMs": 1450,
+            "rawLatencyMs": 6204,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -2337,7 +2377,7 @@
             "rawBytes": 661250,
             "rawVisibleChars": 7959,
             "rawBlocked": false,
-            "rawLatencyMs": 1526,
+            "rawLatencyMs": 4531,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -2373,7 +2413,7 @@
             "rawBytes": 777155,
             "rawVisibleChars": 9288,
             "rawBlocked": false,
-            "rawLatencyMs": 1644,
+            "rawLatencyMs": 5362,
             "rawError": null,
             "markdownNegotiated": true,
             "markdownContentType": "text/markdown; charset=utf-8",
@@ -2460,7 +2500,8 @@
         "medianCompressionRatio": 0.0182,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     },
     "github.com": {
       "schema": "webacan.factory.v2",
@@ -2635,10 +2676,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 539065,
-            "rawVisibleChars": 8146,
+            "rawBytes": 539515,
+            "rawVisibleChars": 8206,
             "rawBlocked": false,
-            "rawLatencyMs": 642,
+            "rawLatencyMs": 1395,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
@@ -2669,10 +2710,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 322455,
-            "rawVisibleChars": 8611,
+            "rawBytes": 320490,
+            "rawVisibleChars": 8385,
             "rawBlocked": false,
-            "rawLatencyMs": 1131,
+            "rawLatencyMs": 1652,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/plain",
@@ -2703,10 +2744,10 @@
           },
           "probe": {
             "rawStatus": 200,
-            "rawBytes": 258867,
+            "rawBytes": 258868,
             "rawVisibleChars": 4779,
             "rawBlocked": false,
-            "rawLatencyMs": 881,
+            "rawLatencyMs": 1629,
             "rawError": null,
             "markdownNegotiated": false,
             "markdownContentType": "text/html; charset=utf-8",
@@ -2791,7 +2832,8 @@
         "medianCompressionRatio": 0.0376,
         "partialFailure": false,
         "failureReasons": []
-      }
+      },
+      "retiredCalls": []
     }
   }
 }

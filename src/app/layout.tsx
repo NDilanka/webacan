@@ -8,12 +8,12 @@ const doto = Doto({ subsets: ['latin'], variable: '--font-doto', display: 'swap'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'WebAcan — Live Agent Factory Map of Any Website',
+  title: 'WebAcan — Live Agent Factory Map of Public Websites',
   description:
-    'Point WebAcan at any website and watch a live agent factory map built from real Context.dev responses: URLs mapped, pages turned into Markdown, brand colors extracted.',
+    'Point WebAcan at a public website and watch a live agent factory map built from real Context.dev responses: URLs mapped, pages turned into Markdown, brand colors extracted.',
   openGraph: {
-    title: 'WebAcan — Live Agent Factory Map of Any Website',
-    description: 'A live agent factory map of any website, powered by Context.dev.',
+    title: 'WebAcan — Live Agent Factory Map of Public Websites',
+    description: 'A live agent factory map of public websites, powered by Context.dev.',
     type: 'website',
   },
 };

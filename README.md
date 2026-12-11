@@ -1,4 +1,4 @@
-# WebAcan: a live agent factory map of any website
+# WebAcan: a live agent factory map of public websites
 
 WebAcan reads a public website the way an AI agent would, then draws the result as a live isometric factory. Every machine, belt, and number comes from real [Context.dev](https://www.context.dev/) API responses.
 
@@ -6,7 +6,7 @@ WebAcan reads a public website the way an AI agent would, then draws the result 
 
 - **Factory map.** Each site becomes a small plant: URL sector mines, scrape smelters for sample pages, Markdown refineries, and a brand assembler. Click a machine to see its real endpoint, HTTP status, latency, credits, and request ID.
 - **Agent-readiness (AX) report card.** A grade from A to D, scored from five deterministic checks: plain fetches return real HTML (30 points), Markdown share of HTML at the median page (25), Markdown served on `Accept: text/markdown` (15), `/llms.txt` published (15), and JSON-LD or clear headings (15).
-- **Presets.** Eight recorded snapshots, with `posthog.com` as the default: `posthog.com`, `linear.app`, `g2.com`, `stripe.com`, `anthropic.com`, `vercel.com`, `context.dev`, and `github.com`. Presets load instantly and cost no credits per visit.
+- **Presets.** Eight recorded snapshots, with `posthog.com` as the default: `posthog.com`, `linear.app`, `g2.com`, `cursor.com`, `anthropic.com`, `vercel.com`, `context.dev`, and `github.com`. Presets load instantly and cost no credits per visit.
 - **Live custom domains.** `/?domain=<domain>` serves a cached build when one exists. Otherwise it runs a live build, which spends Context.dev credits. Partial builds (for example, when some sample pages are blocked) show a banner. The CDN holds them for 5 minutes, and they are not stored.
 - **Share kit.** Export a 1600×900 Factory Card PNG, a Versus card that compares two sites, copy the image, copy a share link, or open a prefilled post on X.
 - **Unfurls.** `/api/og?domain=<domain>` returns a 1200×630 PNG for link previews. It only reads cached models and never calls Context.dev.

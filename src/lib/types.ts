@@ -153,6 +153,8 @@ export interface FactoryModel {
   siteProbes: SiteProbes;
   ax: AxReport;
   totals: FactoryTotals;
+  /** Calls for samples a re-sample replaced. They still count toward totals. Absent on models stored before re-sampling. */
+  retiredCalls?: CallMeta[];
 }
 
 /** Events emitted while a build assembles, in the order they settle. */
